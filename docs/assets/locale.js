@@ -1,0 +1,356 @@
+/* Player-facing strings and static interface bindings. */
+(function (root) {
+  'use strict';
+
+  var messages = {
+    'Гексагон': ['Hexagon', '六角棋'],
+    'Гекса': ['Hexa', '六角'],
+    'гон': ['gon', '棋'],
+    'Стратегия на шестиугольном поле': ['Strategy on a hex grid', '六角棋盘上的策略游戏'],
+    'Захвати поле. Перекрась всё.': ['Take the board. Turn it to your color.', '占领棋盘，让棋子变成你的颜色。'],
+    'Главное меню': ['Main menu', '主菜单'],
+    'Разделы': ['Navigation', '导航'],
+    'Скрыть': ['Dismiss', '隐藏'],
+    'Рейтинг': ['Rating', '积分排行'],
+    'Правила': ['Rules', '规则'],
+    'Настройки': ['Settings', '设置'],
+    'Гость': ['Guest', '访客'],
+    'Войти': ['Sign in', '登录'],
+    'Войти за стол': ['Join', '加入'],
+    'Клон': ['Clone', '复制'],
+    'Прыжок': ['Jump', '跳跃'],
+    'Захват': ['Capture', '占领'],
+    '— шаг на соседнюю клетку': ['— move one cell', '— 移到相邻格'],
+    '— через одну клетку': ['— jump over one cell', '— 跳过一格'],
+    '— соседи меняют цвет': ['— change adjacent pieces', '— 转化相邻棋子'],
+    'Новая партия': ['New game', '新对局'],
+    'Незаконченная партия': ['Unfinished game', '未完成的对局'],
+    'Продолжить': ['Continue', '继续'],
+    'Режим': ['Mode', '模式'],
+    'Компьютер': ['Computer', '电脑'],
+    'Вдвоём': ['Two players', '双人对战'],
+    'Онлайн': ['Online', '在线对战'],
+    'Соперник': ['Opponent', '对手'],
+    'Новичок': ['Beginner', '新手'],
+    'Любитель': ['Amateur', '业余'],
+    'Мастер': ['Master', '大师'],
+    'Гроссмейстер': ['Grandmaster', '特级大师'],
+    'Ваш цвет': ['Your color', '你的颜色'],
+    'Янтарь': ['Amber', '琥珀色'],
+    'Лазурь': ['Azure', '蔚蓝色'],
+    'ходит первым': ['plays first', '先手'],
+    'ходит вторым': ['plays second', '后手'],
+    'Жребий': ['Random', '随机'],
+    'Поле': ['Board', '棋盘'],
+    'Малое': ['Small', '小型'],
+    'Малое поле': ['Small board', '小棋盘'],
+    'Классика': ['Classic', '经典'],
+    'Большое': ['Large', '大型'],
+    'Большое поле': ['Large board', '大棋盘'],
+    '37 клеток': ['37 cells', '37 格'],
+    '61 клетка': ['61 cells', '61 格'],
+    '91 клетка': ['91 cells', '91 格'],
+    'Сыграйте с живым соперником. Победы двигают рейтинг, если вы вошли в профиль.': ['Play a real opponent. Wins improve your rating when you are signed in.', '与真人对手交锋。登录后，获胜可以提高积分。'],
+    'Быстрая игра': ['Quick match', '快速匹配'],
+    'Позвать друга': ['Invite a friend', '邀请好友'],
+    'Код стола': ['Room code', '房间代码'],
+    'Играть': ['Play', '开始游戏'],
+    'Приложение для телефона и Windows': ['Mobile and Windows apps', '手机和 Windows 应用'],
+    'Приложение': ['App', '应用'],
+    'Конфиденциальность': ['Privacy', '隐私'],
+    'Разработка': ['Developed by', '开发者'],
+    '· Разработка': ['· Developed by', '· 开发者'],
+    'Версия': ['Version', '版本'],
+    'Партия': ['Game', '对局'],
+    'В меню': ['Main menu', '返回菜单'],
+    'Против компьютера': ['Against the computer', '人机对战'],
+    'Классика · Мастер': ['Classic · Master', '经典 · 大师'],
+    'Звук': ['Sound', '声音'],
+    'Счёт': ['Score', '比分'],
+    'Вы': ['You', '你'],
+    'Ваш ход': ['Your turn', '轮到你了'],
+    'Игровое поле': ['Game board', '游戏棋盘'],
+    'Отменить': ['Cancel', '取消'],
+    'Отменить ход': ['Undo', '撤销'],
+    'Подсказка': ['Hint', '提示'],
+    'Сдаться': ['Resign', '认输'],
+    'Заново': ['Restart', '重新开始'],
+    'Закрыть': ['Close', '关闭'],
+    'Как играть': ['How to play', '玩法'],
+    'Цель — к концу партии иметь на поле больше фишек, чем соперник.': ['Finish with more pieces on the board than your opponent.', '对局结束时，棋盘上拥有更多棋子的一方获胜。'],
+    'Выберите свою фишку и соседнюю пустую клетку — появится вторая фишка, исходная останется.': ['Select one of your pieces and an adjacent empty cell. The new piece appears and the original stays.', '选择自己的棋子和相邻的空格。原棋子保留，并在空格中生成一枚新棋子。'],
+    'Ход через одну клетку переносит фишку: она улетает со старого места.': ['A jump moves your piece two cells away and leaves its old cell empty.', '跳过一格可以移动你的棋子，原来的格子会变空。'],
+    'Все фишки соперника вокруг клетки, куда вы пришли, становятся вашими.': ['Opponent pieces next to your destination become yours.', '落点周围的对手棋子都会变成你的棋子。'],
+    'Очерёдность.': ['Turn order.', '行棋顺序。'],
+    'Первым ходит Янтарь. Если ходить некуда, ход пропускается.': ['Amber goes first. A player with no legal move skips their turn.', '琥珀色先手。无合法走法时跳过该回合。'],
+    'Конец партии.': ['End of the game.', '对局结束。'],
+    'Поле заполнено, у кого-то не осталось фишек или никто не может ходить. Ещё партия заканчивается после 40 прыжков подряд без захватов.': ['The game ends when the board is full, a player has no pieces, neither player can move, or 40 consecutive jumps make no captures.', '棋盘填满、任一方无棋子、双方均无合法走法，或连续跳跃 40 次且没有占领时，对局结束。'],
+    'Подсказки.': ['Hints.', '提示。'],
+    'Цифра на подсвеченной клетке — сколько фишек вы перекрасите этим ходом. Можно сразу нажать на пустую соседнюю клетку — это клон.': ['A highlighted cell shows how many pieces that move would capture. Select an adjacent empty cell to clone directly.', '高亮格上的数字显示这一步可以占领多少枚棋子。也可以直接点击相邻空格来复制棋子。'],
+    'Рейтинг.': ['Rating.', '积分。'],
+    'Растёт за победы онлайн и над компьютером. Партии с отменой хода или подсказкой в рейтинг не идут.': ['Win online or against the computer to improve your rating. Games with hints or undos do not count toward your rating.', '赢得在线对局或击败电脑可提高积分。使用提示或撤销的对局不计入积分。'],
+    'Понятно': ['Got it', '知道了'],
+    'Лучшие игроки по рейтингу. Чтобы попасть в таблицу, войдите в профиль.': ['The highest-rated players. Sign in to appear on the leaderboard.', '这里列出积分最高的玩家。登录后可进入排行榜。'],
+    'Как считается рейтинг?': ['How is the rating calculated?', '积分如何计算？'],
+    'Загрузка…': ['Loading…', '正在加载…'],
+    'Профиль': ['Profile', '个人资料'],
+    'Имя и пароль — без почты. Профиль хранит победы, серии и рейтинг. Нового игрока создадим автоматически.': ['Use a name and password. Your profile tracks wins, streaks and rating. New names create a profile automatically.', '使用用户名和密码即可。个人资料会记录胜场、连胜和积分。新用户名会自动创建个人资料。'],
+    'Имя': ['Name', '用户名'],
+    'Пароль': ['Password', '密码'],
+    'Войти или создать': ['Sign in or create a profile', '登录或创建资料'],
+    'Входя, вы соглашаетесь с': ['By signing in, you agree to our', '登录即表示你同意'],
+    'политикой конфиденциальности': ['privacy policy', '隐私政策'],
+    'Игрок': ['Player', '玩家'],
+    'Выйти': ['Sign out', '退出登录'],
+    'Удалить профиль': ['Delete profile', '删除个人资料'],
+    'Профиль, рейтинг и статистика будут удалены навсегда. Введите пароль, чтобы подтвердить.': ['Your profile, rating and statistics will be permanently deleted. Enter your password to confirm.', '你的个人资料、积分和统计将永久删除。请输入密码确认。'],
+    'Удалить навсегда': ['Delete permanently', '永久删除'],
+    'Что такое рейтинг': ['How rating works', '积分规则'],
+    'Рейтинг — число, которое показывает силу игрока, как в шахматах (система Эло). Чем выше, тем сильнее.': ['Rating measures player skill through the Elo system used in chess. A higher number means a stronger player.', '积分使用国际象棋常用的 Elo 系统衡量玩家实力。分数越高，实力越强。'],
+    'старт для каждого нового профиля': ['starting rating for each new profile', '每个新账号的初始积分'],
+    'максимум за партию с компьютером': ['maximum change per computer game', '人机对局的最大积分变动'],
+    'максимум за онлайн-партию': ['maximum change per online game', '在线对局的最大积分变动'],
+    'Сколько очков даёт партия': ['Points per game', '每局积分变动'],
+    'Всё зависит от соперника. Победа над тем, кто сильнее вас, приносит много очков, над слабым — пару. Проигрыш сильному стоит мало, проигрыш слабому — дорого. Поэтому, чтобы расти, нужно побеждать соперников своего уровня и выше.': ['The stronger your opponent, the more points you gain for a win and the fewer you lose for a defeat. Beat opponents at your level or above to climb the rankings.', '对手越强，获胜时得到的积分越多，失败时扣除的积分越少。战胜与你实力相当或更强的对手可以提高排名。'],
+    'Рейтинг компьютера': ['Computer ratings', '电脑等级积分'],
+    'Пример': ['Example', '示例'],
+    'У вас 1200, вы играете с Любителем (1100). Вы сильнее, поэтому победа даст около': ['At 1200, a win against an Amateur (1100) earns about', '你的积分是 1200。战胜业余（1100）约可获得'],
+    ', а поражение снимет около': [', and a loss costs about', '，失败约会扣除'],
+    '. Против Гроссмейстера (1600) всё наоборот: победа —': ['. Against a Grandmaster (1600), a win earns', '。面对特级大师（1600），获胜约可获得'],
+    ', поражение — всего': [', and a loss costs only', '，失败只会扣除'],
+    'Без подсказок.': ['Play without hints.', '不使用提示。'],
+    'Партии с отменой хода или подсказкой идут в статистику, но рейтинг не меняют.': ['Games with a hint or undo count in your stats. Your rating stays the same.', '使用提示或撤销的对局会记录在统计中，积分保持不变。'],
+    'Онлайн.': ['Online games.', '在线对局。'],
+    'Рейтинг меняется у обоих игроков, если оба вошли в профиль. Гости играют без рейтинга.': ['Ratings update when both players are signed in. Guest matches are unrated.', '双方均已登录时，两位玩家的积分都会更新。访客对局不计积分。'],
+    'Сдача и уход': ['Resigning or leaving', '认输或离开'],
+    'из-за стола засчитываются как поражение.': ['a match counts as a loss.', '对局均计为失败。'],
+    'Язык': ['Language', '语言'],
+    'Тема': ['Theme', '主题'],
+    'Авто': ['Auto', '自动'],
+    'Тёмная': ['Dark', '深色'],
+    'Слива': ['Plum', '深紫'],
+    'Полночь': ['Midnight', '午夜蓝'],
+    'Светлая': ['Light', '浅色'],
+    'Вибрация': ['Vibration', '振动'],
+    'на телефонах': ['on phones', '适用于手机'],
+    'Цифры захвата': ['Capture counts', '占领数量'],
+    'сколько фишек даст ход': ['pieces captured by a move', '每步可占领的棋子数'],
+    'Последний ход': ['Last move', '上一步'],
+    'подсвечивать на поле': ['highlight on the board', '在棋盘上高亮显示'],
+    'Анимации': ['Animations', '动画'],
+    'Нет': ['Off', '关闭'],
+    'Быстрые': ['Fast', '快速'],
+    'Плавные': ['Smooth', '平滑'],
+    'Победа': ['Victory', '胜利'],
+    'Почему столько?': ['How was this scored?', '为什么是这个分数？'],
+    'Ещё партию': ['Play again', '再来一局'],
+    'Посмотреть поле': ['View board', '查看棋盘'],
+    'Ищем соперника': ['Finding an opponent', '正在寻找对手'],
+    'Как только кто-то зайдёт — партия начнётся.': ['The game starts when someone joins.', '有玩家加入后，对局将开始。'],
+    'Скопировать ссылку': ['Copy link', '复制链接'],
+    'Доступно обновление': ['Update available', '有可用更新'],
+    'Обновить': ['Update', '更新'],
+    'Файл скачает браузер — откройте его, чтобы установить поверх. Профиль и настройки сохранятся.': ['Open the downloaded file to install the update. Your profile and settings are kept.', '打开下载的文件即可安装更新，个人资料和设置会保留。'],
+    'Напомнить завтра': ['Remind me tomorrow', '明天提醒我'],
+    'Сообщение': ['Message', '消息'],
+    'Точно?': ['Are you sure?', '确定吗？'],
+    'Отмена': ['Cancel', '取消'],
+    'Да': ['Yes', '是'],
+
+    'Сервер ответил непонятно': ['The server returned an unexpected response', '服务器返回了意外的响应'],
+    'Не удалось связаться с сервером': ['Could not reach the server', '无法连接服务器'],
+    'для Android': ['for Android', '安卓版'],
+    'для Windows': ['for Windows', 'Windows 版'],
+    'компоненты {version}': ['components {version}', '组件 {version}'],
+    'сборка {version}': ['build {version}', '构建 {version}'],
+    'из сборки': ['bundled', '随应用提供'],
+    'Программа {app} для Windows · Сайт {web}': ['Windows app {app} · Web {web}', 'Windows 应用 {app} · 网页 {web}'],
+    'Ход {number}': ['Move {number}', '第 {number} 步'],
+    'Сохранённая партия повреждена': ['The saved game is damaged', '已保存的对局已损坏'],
+    '{board} · одно устройство': ['{board} · one device', '{board} · 同台对战'],
+    'Игрок 1': ['Player 1', '玩家 1'],
+    'Игрок 2': ['Player 2', '玩家 2'],
+    'думает': ['thinking', '思考中'],
+    'Партия окончена': ['Game over', '对局结束'],
+    'Ход компьютера': ["Computer’s turn", '电脑回合'],
+    'Ожидание': ['Waiting', '等待中'],
+    'Ход соперника': ["Opponent’s turn", '对手回合'],
+    'Ход Янтаря': ["Amber’s turn", '琥珀色回合'],
+    'Ход Лазури': ["Azure’s turn", '蔚蓝色回合'],
+    'Сейчас ход соперника': ["It’s your opponent’s turn", '现在是对手回合'],
+    'Этой фишке некуда ходить': ['This piece has no legal moves', '此棋子没有合法走法'],
+    '{color} пропускает ход — ходить некуда': ['{color} skips the turn because there are no legal moves', '{color}没有合法走法，跳过回合'],
+    'Сдаться?': ['Resign?', '认输吗？'],
+    'Партия закончится, победа достанется сопернику.': ['The game ends and your opponent wins.', '对局将结束，对手获胜。'],
+    'Партия будет засчитана как поражение.': ['This game will count as a loss.', '这局将计为失败。'],
+    '{color} признаёт поражение.': ['{color} concedes the game.', '{color}认输。'],
+    'Начать заново?': ['Restart the game?', '重新开始对局吗？'],
+    'Текущая партия не сохранится.': ['Your progress in this game will be lost.', '当前对局进度将丢失。'],
+    'Покинуть партию?': ['Leave the game?', '离开对局吗？'],
+    'Уход из-за стола засчитывается как поражение.': ['Leaving the match counts as a loss.', '离开对局将计为失败。'],
+    'Уйти': ['Leave', '离开'],
+    'Ничья': ['Draw', '平局'],
+    'Поровну фишек — редкий исход.': ['An equal number of pieces. That rarely happens.', '双方棋子数相同，这并不常见。'],
+    'Победа!': ['Victory!', '获胜！'],
+    'Поражение': ['Defeat', '失败'],
+    'Вы сдались.': ['You resigned.', '你已认输。'],
+    'Соперник сдался.': ['Your opponent resigned.', '对手已认输。'],
+    'Соперник пропал со связи.': ['Your opponent disconnected.', '对手已断开连接。'],
+    'Соперник покинул стол.': ['Your opponent left the room.', '对手已离开房间。'],
+    'Вы покинули стол.': ['You left the room.', '你已离开房间。'],
+    'Ни одной фишки соперника не осталось!': ['You captured every opposing piece!', '你占领了对手的所有棋子！'],
+    'Поле за вами.': ['The board is yours.', '你赢得了棋盘。'],
+    'Соперник оказался сильнее. Попробуйте ещё.': ['Your opponent won this time. Try again.', '这次对手获胜。再试一次吧。'],
+    'Победа: {color}': ['{color} wins', '{color}获胜'],
+    '{color} сдаётся.': ['{color} resigns.', '{color}认输。'],
+    'Больше фишек на поле.': ['More pieces on the board.', '棋盘上的棋子更多。'],
+    'Реванш': ['Rematch', '再战'],
+    'Рейтинг не изменился: {rating}': ['Rating unchanged: {rating}', '积分不变：{rating}'],
+    'Рейтинг: {delta} → {rating}': ['Rating: {delta} → {rating}', '积分：{delta} → {rating}'],
+    'Войдите в профиль — победы будут сохраняться.': ['Sign in to save your wins.', '登录后即可保存胜场记录。'],
+    'С подсказками и отменой — без рейтинга.': ['Games with hints or undos are unrated.', '使用提示或撤销的对局不计积分。'],
+    'Сдача в партии с {level}': ['Resignation against {level}', '与{level}对战时认输'],
+    'Ничья с {level}': ['Draw against {level}', '与{level}打成平局'],
+    'Победа над {level}': ['Win against {level}', '战胜{level}'],
+    'Поражение от {level}': ['Loss against {level}', '败给{level}'],
+    'Ждём согласия соперника…': ['Waiting for your opponent to accept…', '正在等待对手接受…'],
+    'Нет связи с сервером': ['No connection to the server', '无法连接服务器'],
+    'Код стола — 5 символов': ['Room codes are 5 characters long', '房间代码为 5 个字符'],
+    'Ссылка скопирована': ['Link copied', '链接已复制'],
+    'Сыграем в Гексагон? Код стола: {code}': ['Play Hexagon with me. Room code: {code}', '来和我一起玩六角棋吧！房间代码：{code}'],
+    'Ссылка на стол': ['Room link', '房间链接'],
+    'Стол закрыт': ['The room is closed', '房间已关闭'],
+    'Стол для друга': ['Private room', '好友房间'],
+    'Отправьте другу код или ссылку. Партия начнётся, когда он зайдёт.': ['Send a code or link to a friend. The game starts when they join.', '向好友发送代码或链接，好友加入后对局开始。'],
+    'Реванш! Вы играете за {color}': ['Rematch! You play as {color}', '再战！你执{color}'],
+    'Соперник найден. Вы — {color}': ['Opponent found. You play as {color}', '已找到对手。你执{color}'],
+    'Соперник хочет реванш!': ['Your opponent wants a rematch!', '对手想再战一局！'],
+    'Соперник ушёл из-за стола.': ['Your opponent left the room.', '对手已离开房间。'],
+    'рейтинг {rating}': ['rating {rating}', '积分 {rating}'],
+    'гость': ['guest', '访客'],
+    'стол {code}': ['room {code}', '房间 {code}'],
+    'Войдите в профиль, чтобы получать рейтинг.': ['Sign in to earn a rating.', '登录后即可获得积分。'],
+    'Соперник играл гостем — рейтинг не меняется.': ['Your opponent played as a guest. Your rating stays the same.', '对手以访客身份参加对局，积分保持不变。'],
+    'Соперник: {name} ({rating})': ['Opponent: {name} ({rating})', '对手：{name}（{rating}）'],
+    'офлайн': ['offline', '离线'],
+    'В игре с {date}': ['Playing since {date}', '自 {date} 起加入'],
+    'партий': ['games', '对局'],
+    'побед': ['wins', '胜场'],
+    'успех': ['win rate', '胜率'],
+    'лучшая серия': ['best streak', '最长连胜'],
+    'онлайн': ['online', '在线对局'],
+    'рекорд фишек': ['most pieces', '最多棋子'],
+    'Победы над компьютером': ['Wins against the computer', '人机对战胜场'],
+    'Старт — 1200': ['Starting rating: 1200', '初始积分：1200'],
+    '{delta} от старта 1200': ['{delta} from the starting rating of 1200', '相对初始积分 1200：{delta}'],
+    'Рейтинг {rating}. Как считается рейтинг': ['Rating {rating}. How the rating is calculated', '积分 {rating}。查看积分计算方式'],
+    'Готово': ['Done', '完成'],
+    'С возвращением, {name}!': ['Welcome back, {name}!', '欢迎回来，{name}！'],
+    'Профиль создан. Удачной игры, {name}!': ['Profile created. Good luck, {name}!', '资料已创建。祝你好运，{name}！'],
+    'Профиль удалён': ['Profile deleted', '个人资料已删除'],
+    'Профиль и статистика удалены.': ['Your profile and statistics have been deleted.', '你的个人资料和统计已删除。'],
+    'Вы вышли из профиля': ['You signed out', '你已退出登录'],
+    'Пока никого. Сыграйте первую партию!': ['No players yet. Play your first game!', '还没有玩家，来开始第一局吧！'],
+    '{wins} побед из {games} · {rate}%': ['{wins} wins from {games} games · {rate}%', '{games} 局 {wins} 胜 · {rate}%'],
+    'Рейтинг доступен при подключении к сети.': ['Connect to the internet to see the rankings.', '联网后可查看排行榜。'],
+    '{size} МБ': ['{size} MB', '{size} MB'],
+    '{size} КБ': ['{size} KB', '{size} KB'],
+    'Версия {version}': ['Version {version}', '版本 {version}'],
+    'Исправления и улучшения.': ['Fixes and improvements.', '修复与改进。'],
+    'Игра на других устройствах': ['Play on other devices', '在其他设备上玩'],
+    'Игра на телефоне': ['Play on your phone', '在手机上玩'],
+    'Поставить игру на iPhone': ['Install on iPhone', '安装到 iPhone'],
+    'Скачать приложение для Android': ['Download for Android', '下载安卓版'],
+    'Нужна связь с интернетом': ['An internet connection is required', '需要联网'],
+    'Обновляю игру…': ['Updating the game…', '正在更新游戏…'],
+    'Игра обновлена': ['Game updated', '游戏已更新'],
+
+    'Игра ещё не настроена: откройте /admin/.': ['The game has not been configured yet.', '游戏尚未完成配置。'],
+    'Сессия обновилась — повторите действие.': ['Your session was refreshed. Try again.', '会话已刷新，请重试。'],
+    'Слишком много попыток. Подождите 10 минут.': ['Too many attempts. Wait 10 minutes.', '尝试次数过多，请等待 10 分钟。'],
+    'Пароль — минимум 4 символа': ['Use at least 4 characters in your password', '密码至少需要 4 个字符'],
+    'Имя — от 2 до 20 символов': ['Use 2 to 20 characters for your name', '用户名须为 2 到 20 个字符'],
+    'В имени можно использовать буквы, цифры, пробел, _ - .': ['Use letters, numbers, spaces or the characters _ - . in your name.', '用户名可使用字母、数字、空格及字符 _ - .。'],
+    'Пароль не подходит.': ['The password does not match.', '密码不正确。'],
+    'Сначала войдите в профиль.': ['Sign in first.', '请先登录。'],
+    'Это имя занято, а пароль не подходит.': ['This name is taken and the password does not match.', '这个用户名已被使用，密码不匹配。'],
+    'Регистрация новых игроков сейчас закрыта.': ['New player registration is closed.', '目前暂停新玩家注册。'],
+    'Неверные параметры партии': ['Invalid game settings', '无效的对局设置'],
+    'Партия уже засчитана или не найдена.': ['This game has already been recorded or could not be found.', '这局已记录，或无法找到。'],
+    'Неверный список ходов': ['Invalid move list', '无效的走法列表'],
+    'Партия не сходится с правилами — результат не засчитан.': ['The game does not match the rules. Its result was not recorded.', '对局不符合规则，结果未记录。'],
+    'Партия ещё не закончилась.': ['The game is still in progress.', '对局仍在进行中。'],
+    'Партия ещё не закончена.': ['The game is still in progress.', '对局仍在进行中。'],
+    'Онлайн-режим сейчас выключен.': ['Online play is currently disabled.', '在线对战暂不可用。'],
+    'Для онлайна войдите в профиль.': ['Sign in to play online.', '登录后即可在线对战。'],
+    'Стол с таким кодом не найден или уже закрыт.': ['This room was not found or has already closed.', '未找到此房间，或房间已关闭。'],
+    'Стол уже закрыт.': ['The room has already closed.', '房间已关闭。'],
+    'За этим столом уже играют.': ['This room is already in play.', '该房间已有对局进行。'],
+    'Вы не участник этой партии.': ['You are not a player in this game.', '你不是这局的参与者。'],
+    'Партия закрыта.': ['The game is closed.', '对局已关闭。'],
+    'Партия не идёт.': ['The game is not in progress.', '对局尚未进行。'],
+    'Сейчас ход соперника.': ["It’s your opponent’s turn.", '现在是对手回合。'],
+    'Так ходить нельзя.': ['That move is not allowed.', '不允许这样走。'],
+    'Реванш недоступен.': ['Rematch unavailable.', '无法再战。']
+  };
+
+  var supported = ['ru', 'en', 'zh-CN'];
+  var current = 'ru';
+  var bindings = new WeakMap();
+  var attributes = ['aria-label', 'placeholder', 'title'];
+
+  function normalize(value) {
+    return supported.indexOf(value) === -1 ? 'ru' : value;
+  }
+
+  function select(value) {
+    current = normalize(value);
+    return current;
+  }
+
+  function has(message) {
+    return Object.prototype.hasOwnProperty.call(messages, message);
+  }
+
+  function translate(message, values) {
+    var localized = current === 'ru' || !has(message) ? message : messages[message][supported.indexOf(current) - 1];
+    return values ? localized.replace(/\{(\w+)\}/g, function (match, key) {
+      return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match;
+    }) : localized;
+  }
+
+  function capture(element) {
+    var result = [];
+    var walker = element.ownerDocument.createTreeWalker(element, 5);
+    var node = walker.nextNode();
+    while (node) {
+      if (node.nodeType === 3 && has(node.nodeValue.trim())) {
+        result.push({ node: node, text: node.nodeValue.trim(), last: node.nodeValue, source: node.nodeValue });
+      } else if (node.nodeType === 1) {
+        attributes.forEach(function (name) {
+          var value = node.getAttribute(name);
+          if (has(value)) result.push({ node: node, name: name, text: value, last: value, source: value });
+        });
+      }
+      node = walker.nextNode();
+    }
+    return result;
+  }
+
+  function apply(element) {
+    var captured = bindings.get(element);
+    if (!captured) {
+      captured = capture(element);
+      bindings.set(element, captured);
+    }
+    captured.forEach(function (entry) {
+      var value = entry.name ? entry.node.getAttribute(entry.name) : entry.node.nodeValue;
+      if (value !== entry.last || !element.contains(entry.node)) return;
+      entry.last = entry.source.replace(entry.text, function () { return translate(entry.text); });
+      if (entry.name) entry.node.setAttribute(entry.name, entry.last);
+      else entry.node.nodeValue = entry.last;
+    });
+  }
+
+  root.HexLocale = { select: select, normalize: normalize, translate: translate, apply: apply, language: function () { return current; } };
+})(typeof module === 'object' && module.exports ? module.exports : window);

@@ -1,0 +1,38 @@
+name: Beta bug report
+description: Report a problem in Hexagon 2.0 beta.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Beta version
+      placeholder: "2.0.0-beta.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      description: Include the operating system and browser version if available.
+      placeholder: "Galaxy A54, Android 15, Chrome 131"
+    validations:
+      required: true
+  - type: input
+    id: settings
+    attributes:
+      label: Theme and interface language
+      placeholder: "Plum, English"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the game mode and board size if the issue occurs during a match.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Attach a screenshot if it helps. Remove any personal information before uploading it.
+    validations:
+      required: true

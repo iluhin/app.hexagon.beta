@@ -1,0 +1,20 @@
+{
+  "name": "Hexagon 2.0 beta",
+  "short_name": "Hexagon Beta",
+  "description": "Стратегия на шестиугольном поле: клонируй, прыгай, перекрашивай.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100b1e",
+  "theme_color": "#100b1e",
+  "categories": ["games", "strategy"],
+  "icons": [
+    {"src": "assets/impulse/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/impulse/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/impulse/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "assets/impulse/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

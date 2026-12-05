@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#100b1e">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Гексагон — стратегия на шестиугольном поле: клонируй фишки, прыгай и перекрашивай соперника. Против компьютера или вдвоём на одном устройстве.">
+<meta property="og:title" content="Hexagon 2.0 beta">
+<meta property="og:description" content="Захвати поле. Перекрась всё. Стратегия на шестиугольном поле.">
+<meta property="og:image" content="assets/impulse/icon-512.png">
+<title>Hexagon 2.0 beta</title>
+<link rel="icon" href="assets/impulse/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/impulse/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.1">
+<script>
+window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.1"};
+</script>
+<script src="assets/appearance.js?v=2.0.0-beta.1"></script>
+</head>
+<body data-screen="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a4 4 0 0 0 3.5 4M17 6h3v1a4 4 0 0 1-3.5 4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1.5V5M15 1.5V5M9 19v3.5M15 19v3.5M1.5 9H5M1.5 15H5M19 9h3.5M19 15h3.5"/><path d="M9.5 9.5h5v5h-5z"/></symbol>
+    <symbol id="i-duo" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.5"/><circle cx="16.5" cy="9" r="3"/><path d="M2 20a6.5 6.5 0 0 1 13 0M15 14.5a5.5 5.5 0 0 1 7 5.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></symbol>
+
+    <linearGradient id="g-a" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="var(--a-hi)"/><stop offset="1" stop-color="var(--a-lo)"/></linearGradient>
+    <linearGradient id="g-b" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="var(--b-hi)"/><stop offset="1" stop-color="var(--b-lo)"/></linearGradient>
+    <linearGradient id="g-ab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--a-hi)"/><stop offset=".5" stop-color="var(--a-lo)"/><stop offset=".5" stop-color="var(--b-lo)"/><stop offset="1" stop-color="var(--b-hi)"/></linearGradient>
+    <radialGradient id="g-shine" cx="0.35" cy="0.25" r="0.7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="backdrop" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="lattice"></div></div>
+
+<div class="notice" id="notice" hidden><svg class="notice-ic" aria-hidden="true"><use href="#i-info"/></svg><span id="notice-text"></span><a class="notice-btn" id="notice-btn" target="_blank" rel="noopener" hidden></a><button class="icon-btn sm" id="notice-close" aria-label="Скрыть"><svg><use href="#i-close"/></svg></button></div>
+
+<liquid-glass class="impulse-scene" backdrop="assets/impulse/backdrop-plum.webp" dim="0.22">
+<!-- Main menu -->
+<main class="screen home" id="screen-home" aria-label="Главное меню">
+  <header class="home-top" glass>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="bm-a" d="M20 3l14.7 8.5v17L20 37 5.3 28.5v-17z"/>
+        <path class="bm-b" d="M20 11l7.8 4.5v9L20 29l-7.8-4.5v-9z"/>
+      </svg>
+      <span class="brand-name" data-cfg="title">Гексагон</span>
+    </div>
+    <nav class="top-icons" aria-label="Разделы">
+      <button class="icon-btn" data-open="rank" aria-label="Рейтинг" title="Рейтинг"><svg><use href="#i-trophy"/></svg></button>
+      <button class="icon-btn" data-open="rules" aria-label="Правила" title="Правила"><svg><use href="#i-help"/></svg></button>
+      <button class="icon-btn" data-open="settings" aria-label="Настройки" title="Настройки"><svg><use href="#i-gear"/></svg></button>
+      <button class="profile-chip" data-open="profile" id="profile-chip"><span class="avatar" id="chip-avatar">?</span><span class="chip-text"><b id="chip-name">Гость</b><small id="chip-sub">Войти</small></span></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Стратегия на шестиугольном поле</p>
+      <h1 class="title"><span>Гекса</span><span>гон</span></h1>
+      <p class="tagline" data-cfg="tagline">Захвати поле. Перекрась всё.</p>
+      <ul class="hero-points">
+        <li><i class="dot a"></i><span><b>Клон</b> — шаг на соседнюю клетку</span></li>
+        <li><i class="dot b"></i><span><b>Прыжок</b> — через одну клетку</span></li>
+        <li><i class="dot c"></i><span><b>Захват</b> — соседи меняют цвет</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+  </section>
+
+  <section class="setup card" aria-label="Новая партия" glass>
+    <div class="resume" id="resume" hidden>
+      <div><b>Незаконченная партия</b><small id="resume-sub"></small></div>
+      <button class="btn btn-ghost" id="resume-btn"><svg class="solid"><use href="#i-play"/></svg>Продолжить</button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Режим">
+      <button class="tab" role="tab" data-mode="cpu" aria-selected="true"><svg><use href="#i-cpu"/></svg><span>Компьютер</span></button>
+      <button class="tab" role="tab" data-mode="pvp" aria-selected="false"><svg><use href="#i-duo"/></svg><span>Вдвоём</span></button>
+      <button class="tab" role="tab" data-mode="online" aria-selected="false" id="tab-online"><svg><use href="#i-globe"/></svg><span>Онлайн</span></button>
+    </div>
+
+    <div class="opt" data-for="cpu">
+      <div class="opt-label">Соперник</div>
+      <div class="levels" id="levels">
+        <button class="level" data-level="1"><i class="pips"><b></b></i><span>Новичок</span></button>
+        <button class="level" data-level="2"><i class="pips"><b></b><b></b></i><span>Любитель</span></button>
+        <button class="level" data-level="3"><i class="pips"><b></b><b></b><b></b></i><span>Мастер</span></button>
+        <button class="level" data-level="4"><i class="pips"><b></b><b></b><b></b><b></b></i><span>Гроссмейстер</span></button>
+      </div>
+    </div>
+    <div class="opt" data-for="cpu">
+      <div class="opt-label">Ваш цвет</div>
+      <div class="seg" id="side-seg">
+        <button data-side="1"><i class="dot a"></i>Янтарь<small>ходит первым</small></button>
+        <button data-side="2"><i class="dot b"></i>Лазурь<small>ходит вторым</small></button>
+        <button data-side="0"><i class="dot r"></i>Жребий</button>
+      </div>
+    </div>
+    <div class="opt" data-for="cpu pvp online">
+      <div class="opt-label">Поле</div>
+      <div class="seg" id="size-seg">
+        <button data-size="4">Малое<small>37 клеток</small></button>
+        <button data-size="5">Классика<small>61 клетка</small></button>
+        <button data-size="6">Большое<small>91 клетка</small></button>
+      </div>
+    </div>
+
+    <div class="online-box" data-for="online">
+      <p class="muted" id="online-hint">Сыграйте с живым соперником. Победы двигают рейтинг, если вы вошли в профиль.</p>
+      <div class="online-actions">
+        <button class="btn btn-primary" id="online-quick"><svg class="solid"><use href="#i-bolt"/></svg>Быстрая игра</button>
+        <button class="btn btn-ghost" id="online-create"><svg><use href="#i-link"/></svg>Позвать друга</button>
+      </div>
+      <form class="code-form" id="code-form" autocomplete="off">
+        <input id="code-input" maxlength="5" placeholder="Код стола" aria-label="Код стола" spellcheck="false" autocapitalize="characters">
+        <button class="btn btn-ghost" type="submit">Войти за стол</button>
+      </form>
+    </div>
+
+    <button class="btn btn-primary btn-xl" id="start-btn" data-for="cpu pvp"><svg class="solid"><use href="#i-play"/></svg><span>Играть</span></button>
+  </section>
+
+  <footer class="home-foot">
+    <div class="foot-text" id="footer-text" data-cfg="footer" hidden></div>
+    <a class="app-link" id="app-link" href="download.php"><span class="app-link-ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span id="app-link-text">Приложение для телефона и Windows</span><svg class="app-link-go" aria-hidden="true"><use href="#i-back"/></svg></a>
+    <div class="sign"><span>© <span data-year>2026</span> Гексагон</span><i></i><span>Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
+    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.1</span></div>
+  </footer>
+</main>
+
+<!-- Match -->
+<main class="screen game" id="screen-game" aria-label="Партия">
+  <header class="game-top" glass>
+    <button class="icon-btn" id="game-back" aria-label="В меню" title="В меню"><svg><use href="#i-back"/></svg></button>
+    <div class="game-title"><b id="game-mode">Против компьютера</b><small id="game-sub">Классика · Мастер</small></div>
+    <button class="icon-btn" id="sound-btn" aria-label="Звук" title="Звук"><svg><use href="#i-sound"/></svg></button>
+    <button class="icon-btn" data-open="rules" aria-label="Правила" title="Правила"><svg><use href="#i-help"/></svg></button>
+  </header>
+
+  <section class="scoreboard" aria-label="Счёт">
+    <div class="player pa" id="player-a" glass>
+      <span class="stone a" aria-hidden="true"></span>
+      <div class="pinfo"><b id="name-a">Янтарь</b><small id="role-a">Вы</small></div>
+      <strong class="pscore" id="score-a">3</strong>
+    </div>
+    <div class="player pb" id="player-b" glass>
+      <strong class="pscore" id="score-b">3</strong>
+      <div class="pinfo"><b id="name-b">Лазурь</b><small id="role-b">Компьютер</small></div>
+      <span class="stone b" aria-hidden="true"></span>
+    </div>
+    <div class="share" aria-hidden="true"><i id="share-a"></i><i id="share-b"></i></div>
+  </section>
+
+  <div class="status" id="status" aria-live="polite"><span id="status-text" glass>Ваш ход</span></div>
+
+  <section class="board-wrap" id="board-wrap">
+    <svg id="board" class="board-svg" role="application" aria-label="Игровое поле"></svg>
+  </section>
+
+  <footer class="game-actions">
+    <button class="action" id="act-undo" glass><svg><use href="#i-undo"/></svg><span>Отменить ход</span></button>
+    <button class="action" id="act-hint" glass><svg><use href="#i-bulb"/></svg><span>Подсказка</span></button>
+    <button class="action" id="act-resign" glass><svg><use href="#i-flag"/></svg><span>Сдаться</span></button>
+    <button class="action" id="act-new" glass><svg><use href="#i-refresh"/></svg><span>Заново</span></button>
+  </footer>
+</main>
+
+<!-- Dialogs -->
+<div class="sheet" id="sheet-rules" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
+  <div class="sheet-card wide">
+    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <h2 id="rules-title">Как играть</h2>
+    <p class="lead">Цель — к концу партии иметь на поле больше фишек, чем соперник.</p>
+    <div class="rules-grid">
+      <figure><svg class="rule-art board-svg" id="rule-clone" viewBox="0 0 120 100"></svg><figcaption><b>Клон</b>Выберите свою фишку и соседнюю пустую клетку — появится вторая фишка, исходная останется.</figcaption></figure>
+      <figure><svg class="rule-art board-svg" id="rule-jump" viewBox="0 0 120 100"></svg><figcaption><b>Прыжок</b>Ход через одну клетку переносит фишку: она улетает со старого места.</figcaption></figure>
+      <figure><svg class="rule-art board-svg" id="rule-capture" viewBox="0 0 120 100"></svg><figcaption><b>Захват</b>Все фишки соперника вокруг клетки, куда вы пришли, становятся вашими.</figcaption></figure>
+    </div>
+    <ul class="rules-list">
+      <li><b>Очерёдность.</b> Первым ходит Янтарь. Если ходить некуда, ход пропускается.</li>
+      <li><b>Конец партии.</b> Поле заполнено, у кого-то не осталось фишек или никто не может ходить. Ещё партия заканчивается после 40 прыжков подряд без захватов.</li>
+      <li><b>Подсказки.</b> Цифра на подсвеченной клетке — сколько фишек вы перекрасите этим ходом. Можно сразу нажать на пустую соседнюю клетку — это клон.</li>
+      <li hidden><b>Рейтинг.</b> Растёт за победы онлайн и над компьютером. Партии с отменой хода или подсказкой в рейтинг не идут.</li>
+    </ul>
+    <button class="btn btn-primary wide-btn" data-close>Понятно</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-rank" role="dialog" aria-modal="true" aria-labelledby="rank-title" hidden>
+  <div class="sheet-card wide">
+    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <h2 id="rank-title">Рейтинг</h2>
+    <p class="lead">Лучшие игроки по рейтингу. Чтобы попасть в таблицу, войдите в профиль. <button class="text-link" data-open="elo">Как считается рейтинг?</button></p>
+    <ol class="rank" id="rank-list"><li class="empty">Загрузка…</li></ol>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
+  <div class="sheet-card">
+    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <div id="profile-guest">
+      <h2 id="profile-title">Профиль</h2>
+      <p class="lead">Имя и пароль — без почты. Профиль хранит победы, серии и рейтинг. Нового игрока создадим автоматически.</p>
+      <form id="auth-form" class="form" autocomplete="on">
+        <label>Имя<input id="auth-name" name="username" maxlength="20" autocomplete="username" required></label>
+        <label>Пароль<input id="auth-pass" name="password" type="password" autocomplete="current-password" required minlength="4"></label>
+        <p class="form-error" id="auth-error" aria-live="polite"></p>
+        <button class="btn btn-primary wide-btn" type="submit" id="auth-submit">Войти или создать</button>
+      </form>
+      <p class="privacy-note muted">Входя, вы соглашаетесь с <a class="text-link" href="privacy.html">политикой конфиденциальности</a>.</p>
+    </div>
+    <div id="profile-user" hidden>
+      <div class="me">
+        <span class="avatar xl" id="me-avatar">?</span>
+        <div><h2 id="me-name">Игрок</h2><p class="muted" id="me-since"></p></div>
+      </div>
+      <div class="stats" id="me-stats"></div>
+      <div class="cpu-stats" id="me-cpu"></div>
+      <button class="btn btn-ghost wide-btn" id="logout-btn"><svg><use href="#i-logout"/></svg>Выйти</button>
+      <p class="privacy-note"><button class="text-link danger-link" id="delete-open" type="button">Удалить профиль</button> · <a class="text-link" href="privacy.html">Конфиденциальность</a></p>
+      <form id="delete-form" class="form delete-form" hidden>
+        <p class="muted">Профиль, рейтинг и статистика будут удалены навсегда. Введите пароль, чтобы подтвердить.</p>
+        <label>Пароль<input id="delete-pass" type="password" autocomplete="current-password" required minlength="4"></label>
+        <p class="form-error" id="delete-error" aria-live="polite"></p>
+        <button class="btn btn-danger wide-btn" type="submit" id="delete-submit">Удалить навсегда</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-elo" role="dialog" aria-modal="true" aria-labelledby="elo-title" hidden>
+  <div class="sheet-card wide">
+    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <h2 id="elo-title">Что такое рейтинг</h2>
+    <p class="lead">Рейтинг — число, которое показывает силу игрока, как в шахматах (система Эло). Чем выше, тем сильнее.</p>
+    <div class="elo-grid">
+      <div class="elo-card"><b>1200</b><span>старт для каждого нового профиля</span></div>
+      <div class="elo-card"><b>±12</b><span>максимум за партию с компьютером</span></div>
+      <div class="elo-card"><b>±32</b><span>максимум за онлайн-партию</span></div>
+    </div>
+    <h3 class="elo-h">Сколько очков даёт партия</h3>
+    <p class="elo-p">Всё зависит от соперника. Победа над тем, кто сильнее вас, приносит много очков, над слабым — пару. Проигрыш сильному стоит мало, проигрыш слабому — дорого. Поэтому, чтобы расти, нужно побеждать соперников своего уровня и выше.</p>
+    <h3 class="elo-h">Рейтинг компьютера</h3>
+    <div class="elo-levels">
+      <div><span class="pips-s"><b></b></span>Новичок<em>900</em></div>
+      <div><span class="pips-s"><b></b><b></b></span>Любитель<em>1100</em></div>
+      <div><span class="pips-s"><b></b><b></b><b></b></span>Мастер<em>1350</em></div>
+      <div><span class="pips-s"><b></b><b></b><b></b><b></b></span>Гроссмейстер<em>1600</em></div>
+    </div>
+    <h3 class="elo-h">Пример</h3>
+    <p class="elo-p">У вас 1200, вы играете с Любителем (1100). Вы сильнее, поэтому победа даст около <b class="up">+4</b>, а поражение снимет около <b class="down">−8</b>. Против Гроссмейстера (1600) всё наоборот: победа — <b class="up">+11</b>, поражение — всего <b class="down">−1</b>.</p>
+    <ul class="rules-list">
+      <li><b>Без подсказок.</b> Партии с отменой хода или подсказкой идут в статистику, но рейтинг не меняют.</li>
+      <li><b>Онлайн.</b> Рейтинг меняется у обоих игроков, если оба вошли в профиль. Гости играют без рейтинга.</li>
+      <li><b>Сдача и уход</b> из-за стола засчитываются как поражение.</li>
+    </ul>
+    <button class="btn btn-primary wide-btn" data-close>Понятно</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <div class="sheet-card">
+    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <h2 id="settings-title">Настройки</h2>
+    <div class="settings">
+      <div class="set-row"><span id="language-label">Язык</span><div class="seg sm" id="language-seg" role="group" aria-labelledby="language-label"><button type="button" data-language="ru" lang="ru" title="Русский" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-language="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button><button type="button" data-language="zh-CN" lang="zh-CN" title="简体中文" aria-label="简体中文" aria-pressed="false">CH</button></div></div>
+      <div class="set-row"><span>Тема</span><div class="seg sm" id="theme-seg"><button data-theme-set="auto">Авто</button><button data-theme-set="dark">Слива</button><button data-theme-set="midnight">Полночь</button><button data-theme-set="light">Светлая</button></div></div>
+      <label class="set-row"><span>Звук</span><input type="checkbox" class="switch" id="set-sound"></label>
+      <label class="set-row"><span>Вибрация<small>на телефонах</small></span><input type="checkbox" class="switch" id="set-haptics"></label>
+      <label class="set-row"><span>Цифры захвата<small>сколько фишек даст ход</small></span><input type="checkbox" class="switch" id="set-gains"></label>
+      <label class="set-row"><span>Последний ход<small>подсвечивать на поле</small></span><input type="checkbox" class="switch" id="set-last"></label>
+      <div class="set-row"><span>Анимации</span><div class="seg sm" id="speed-seg"><button data-speed="0">Нет</button><button data-speed="1">Быстрые</button><button data-speed="2">Плавные</button></div></div>
+    </div>
+    <div class="sign settings-sign"><span>Гексагон <span data-cfg="version">1.0.0</span></span><i></i><span>© <span data-year>2026</span> · Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+  <div class="sheet-card result" glass>
+    <div class="result-badge" id="result-badge"><svg viewBox="0 0 24 24"><use href="#i-hex"/></svg></div>
+    <h2 id="result-title">Победа</h2>
+    <p class="lead" id="result-sub"></p>
+    <div class="result-score"><span class="rs a" id="result-a">0</span><i>:</i><span class="rs b" id="result-b">0</span></div>
+    <p class="result-extra" id="result-extra"></p>
+    <p class="result-why" id="result-why" hidden><button class="text-link" data-open="elo">Почему столько?</button></p>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="result-again"><svg><use href="#i-refresh"/></svg><span>Ещё партию</span></button>
+      <button class="btn btn-ghost" id="result-view">Посмотреть поле</button>
+      <button class="btn btn-ghost" id="result-menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-wait" role="dialog" aria-modal="true" aria-labelledby="wait-title" hidden>
+  <div class="sheet-card">
+    <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="wait-title">Ищем соперника</h2>
+    <p class="lead" id="wait-sub">Как только кто-то зайдёт — партия начнётся.</p>
+    <div class="invite" id="invite" hidden>
+      <div class="code" id="invite-code">·····</div>
+      <div class="invite-actions">
+        <button class="btn btn-ghost" id="invite-copy"><svg><use href="#i-copy"/></svg>Скопировать ссылку</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost wide-btn" id="wait-cancel">Отменить</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-update" role="dialog" aria-modal="true" aria-labelledby="upd-title" hidden>
+  <div class="sheet-card narrow upd">
+    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <div class="upd-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-hex"/></svg></div>
+    <p class="eyebrow">Доступно обновление</p>
+    <h2 id="upd-title">Гексагон</h2>
+    <p class="muted" id="upd-size"></p>
+    <div class="upd-notes" id="upd-notes"></div>
+    <button class="btn btn-primary wide-btn" id="upd-go"><svg><use href="#i-refresh"/></svg>Обновить</button>
+    <p class="upd-how muted">Файл скачает браузер — откройте его, чтобы установить поверх. Профиль и настройки сохранятся.</p>
+    <button class="text-link upd-later" id="upd-later">Напомнить завтра</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-msg" role="dialog" aria-modal="true" aria-labelledby="msg-title" hidden>
+  <div class="sheet-card narrow msg-card">
+    <div class="upd-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-hex"/></svg></div>
+    <h2 id="msg-title">Сообщение</h2>
+    <p class="lead" id="msg-text"></p>
+    <button class="btn btn-primary wide-btn" data-close>Понятно</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+  <div class="sheet-card narrow">
+    <h2 id="confirm-title">Точно?</h2>
+    <p class="lead" id="confirm-text"></p>
+    <div class="confirm-actions"><button class="btn btn-ghost" data-close>Отмена</button><button class="btn btn-danger" id="confirm-ok">Да</button></div>
+  </div>
+</div>
+
+</liquid-glass>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/engine.js?v=2.0.0-beta.1"></script>
+<script src="assets/locale.js?v=2.0.0-beta.1"></script>
+<script src="assets/app.js?v=2.0.0-beta.1"></script>
+<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.1"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+source   https://github.com/MuhammadaliMS/liquid-glass
+version  1.1.1
+commit   32cd7f8f45a782ba1f209295d8358d3c855c4aa5
+file     dist/liquid-glass.js
+sha256   8b52156fdb99f2499e622672eea08a225a842312051a5671e4ee5c4705c9d1ee
+license  MIT (LICENSE рядом)
+pinned   2026-12-05
