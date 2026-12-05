@@ -14,11 +14,11 @@
 <link rel="apple-touch-icon" href="assets/impulse/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.1">
+<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.2">
 <script>
-window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.1"};
+window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.2"};
 </script>
-<script src="assets/appearance.js?v=2.0.0-beta.1"></script>
+<script src="assets/appearance.js?v=2.0.0-beta.2"></script>
 </head>
 <body data-screen="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,10 +59,10 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 
 <div class="notice" id="notice" hidden><svg class="notice-ic" aria-hidden="true"><use href="#i-info"/></svg><span id="notice-text"></span><a class="notice-btn" id="notice-btn" target="_blank" rel="noopener" hidden></a><button class="icon-btn sm" id="notice-close" aria-label="Скрыть"><svg><use href="#i-close"/></svg></button></div>
 
-<liquid-glass class="impulse-scene" backdrop="assets/impulse/backdrop-plum.webp" dim="0.22">
+<liquid-glass class="impulse-scene" backdrop="assets/impulse/glass-dark.svg" dim="0.06">
 <!-- Main menu -->
 <main class="screen home" id="screen-home" aria-label="Главное меню">
-  <header class="home-top" glass>
+  <header class="home-top">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
         <path class="bm-a" d="M20 3l14.7 8.5v17L20 37 5.3 28.5v-17z"/>
@@ -71,9 +71,9 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
       <span class="brand-name" data-cfg="title">Гексагон</span>
     </div>
     <nav class="top-icons" aria-label="Разделы">
-      <button class="icon-btn" data-open="rank" aria-label="Рейтинг" title="Рейтинг"><svg><use href="#i-trophy"/></svg></button>
-      <button class="icon-btn" data-open="rules" aria-label="Правила" title="Правила"><svg><use href="#i-help"/></svg></button>
-      <button class="icon-btn" data-open="settings" aria-label="Настройки" title="Настройки"><svg><use href="#i-gear"/></svg></button>
+      <button data-glass-control="icon" class="icon-btn" data-open="rank" aria-label="Рейтинг" title="Рейтинг"><svg><use href="#i-trophy"/></svg></button>
+      <button data-glass-control="icon" class="icon-btn" data-open="rules" aria-label="Правила" title="Правила"><svg><use href="#i-help"/></svg></button>
+      <button data-glass-control="icon" class="icon-btn" data-open="settings" aria-label="Настройки" title="Настройки"><svg><use href="#i-gear"/></svg></button>
       <button class="profile-chip" data-open="profile" id="profile-chip"><span class="avatar" id="chip-avatar">?</span><span class="chip-text"><b id="chip-name">Гость</b><small id="chip-sub">Войти</small></span></button>
     </nav>
   </header>
@@ -92,49 +92,49 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     <div class="hero-art" aria-hidden="true"></div>
   </section>
 
-  <section class="setup card" aria-label="Новая партия" glass>
+  <section class="setup card" aria-label="Новая партия">
     <div class="resume" id="resume" hidden>
       <div><b>Незаконченная партия</b><small id="resume-sub"></small></div>
-      <button class="btn btn-ghost" id="resume-btn"><svg class="solid"><use href="#i-play"/></svg>Продолжить</button>
+      <button data-glass-control="secondary" class="btn btn-ghost" id="resume-btn"><svg class="solid"><use href="#i-play"/></svg>Продолжить</button>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Режим">
-      <button class="tab" role="tab" data-mode="cpu" aria-selected="true"><svg><use href="#i-cpu"/></svg><span>Компьютер</span></button>
-      <button class="tab" role="tab" data-mode="pvp" aria-selected="false"><svg><use href="#i-duo"/></svg><span>Вдвоём</span></button>
-      <button class="tab" role="tab" data-mode="online" aria-selected="false" id="tab-online"><svg><use href="#i-globe"/></svg><span>Онлайн</span></button>
+      <button data-glass-control="tab" class="tab" role="tab" data-mode="cpu" aria-selected="true"><svg><use href="#i-cpu"/></svg><span>Компьютер</span></button>
+      <button data-glass-control="tab" class="tab" role="tab" data-mode="pvp" aria-selected="false"><svg><use href="#i-duo"/></svg><span>Вдвоём</span></button>
+      <button data-glass-control="tab" class="tab" role="tab" data-mode="online" aria-selected="false" id="tab-online"><svg><use href="#i-globe"/></svg><span>Онлайн</span></button>
     </div>
 
     <div class="opt" data-for="cpu">
       <div class="opt-label">Соперник</div>
       <div class="levels" id="levels">
-        <button class="level" data-level="1"><i class="pips"><b></b></i><span>Новичок</span></button>
-        <button class="level" data-level="2"><i class="pips"><b></b><b></b></i><span>Любитель</span></button>
-        <button class="level" data-level="3"><i class="pips"><b></b><b></b><b></b></i><span>Мастер</span></button>
-        <button class="level" data-level="4"><i class="pips"><b></b><b></b><b></b><b></b></i><span>Гроссмейстер</span></button>
+        <button data-glass-control="option" class="level" data-level="1"><i class="pips"><b></b></i><span>Новичок</span></button>
+        <button data-glass-control="option" class="level" data-level="2"><i class="pips"><b></b><b></b></i><span>Любитель</span></button>
+        <button data-glass-control="option" class="level" data-level="3"><i class="pips"><b></b><b></b><b></b></i><span>Мастер</span></button>
+        <button data-glass-control="option" class="level" data-level="4"><i class="pips"><b></b><b></b><b></b><b></b></i><span>Гроссмейстер</span></button>
       </div>
     </div>
     <div class="opt" data-for="cpu">
       <div class="opt-label">Ваш цвет</div>
       <div class="seg" id="side-seg">
-        <button data-side="1"><i class="dot a"></i>Янтарь<small>ходит первым</small></button>
-        <button data-side="2"><i class="dot b"></i>Лазурь<small>ходит вторым</small></button>
-        <button data-side="0"><i class="dot r"></i>Жребий</button>
+        <button data-glass-control="option" data-side="1"><i class="dot a"></i>Янтарь<small>ходит первым</small></button>
+        <button data-glass-control="option" data-side="2"><i class="dot b"></i>Лазурь<small>ходит вторым</small></button>
+        <button data-glass-control="option" data-side="0"><i class="dot r"></i>Жребий</button>
       </div>
     </div>
     <div class="opt" data-for="cpu pvp online">
       <div class="opt-label">Поле</div>
       <div class="seg" id="size-seg">
-        <button data-size="4">Малое<small>37 клеток</small></button>
-        <button data-size="5">Классика<small>61 клетка</small></button>
-        <button data-size="6">Большое<small>91 клетка</small></button>
+        <button data-glass-control="option" data-size="4">Малое<small>37 клеток</small></button>
+        <button data-glass-control="option" data-size="5">Классика<small>61 клетка</small></button>
+        <button data-glass-control="option" data-size="6">Большое<small>91 клетка</small></button>
       </div>
     </div>
 
     <div class="online-box" data-for="online">
       <p class="muted" id="online-hint">Сыграйте с живым соперником. Победы двигают рейтинг, если вы вошли в профиль.</p>
       <div class="online-actions">
-        <button class="btn btn-primary" id="online-quick"><svg class="solid"><use href="#i-bolt"/></svg>Быстрая игра</button>
-        <button class="btn btn-ghost" id="online-create"><svg><use href="#i-link"/></svg>Позвать друга</button>
+        <button data-glass-control="primary" class="btn btn-primary" id="online-quick"><svg class="solid"><use href="#i-bolt"/></svg>Быстрая игра</button>
+        <button data-glass-control="secondary" class="btn btn-ghost" id="online-create"><svg><use href="#i-link"/></svg>Позвать друга</button>
       </div>
       <form class="code-form" id="code-form" autocomplete="off">
         <input id="code-input" maxlength="5" placeholder="Код стола" aria-label="Код стола" spellcheck="false" autocapitalize="characters">
@@ -142,33 +142,33 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
       </form>
     </div>
 
-    <button class="btn btn-primary btn-xl" id="start-btn" data-for="cpu pvp"><svg class="solid"><use href="#i-play"/></svg><span>Играть</span></button>
+    <button data-glass-control="primary" class="btn btn-primary btn-xl" id="start-btn" data-for="cpu pvp"><svg class="solid"><use href="#i-play"/></svg><span>Играть</span></button>
   </section>
 
   <footer class="home-foot">
     <div class="foot-text" id="footer-text" data-cfg="footer" hidden></div>
     <a class="app-link" id="app-link" href="download.php"><span class="app-link-ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span id="app-link-text">Приложение для телефона и Windows</span><svg class="app-link-go" aria-hidden="true"><use href="#i-back"/></svg></a>
     <div class="sign"><span>© <span data-year>2026</span> Гексагон</span><i></i><span>Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
-    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.1</span></div>
+    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.2</span></div>
   </footer>
 </main>
 
 <!-- Match -->
 <main class="screen game" id="screen-game" aria-label="Партия">
-  <header class="game-top" glass>
-    <button class="icon-btn" id="game-back" aria-label="В меню" title="В меню"><svg><use href="#i-back"/></svg></button>
+  <header class="game-top">
+    <button data-glass-control="icon" class="icon-btn" id="game-back" aria-label="В меню" title="В меню"><svg><use href="#i-back"/></svg></button>
     <div class="game-title"><b id="game-mode">Против компьютера</b><small id="game-sub">Классика · Мастер</small></div>
-    <button class="icon-btn" id="sound-btn" aria-label="Звук" title="Звук"><svg><use href="#i-sound"/></svg></button>
-    <button class="icon-btn" data-open="rules" aria-label="Правила" title="Правила"><svg><use href="#i-help"/></svg></button>
+    <button data-glass-control="icon" class="icon-btn" id="sound-btn" aria-label="Звук" title="Звук"><svg><use href="#i-sound"/></svg></button>
+    <button data-glass-control="icon" class="icon-btn" data-open="rules" aria-label="Правила" title="Правила"><svg><use href="#i-help"/></svg></button>
   </header>
 
   <section class="scoreboard" aria-label="Счёт">
-    <div class="player pa" id="player-a" glass>
+    <div class="player pa" id="player-a">
       <span class="stone a" aria-hidden="true"></span>
       <div class="pinfo"><b id="name-a">Янтарь</b><small id="role-a">Вы</small></div>
       <strong class="pscore" id="score-a">3</strong>
     </div>
-    <div class="player pb" id="player-b" glass>
+    <div class="player pb" id="player-b">
       <strong class="pscore" id="score-b">3</strong>
       <div class="pinfo"><b id="name-b">Лазурь</b><small id="role-b">Компьютер</small></div>
       <span class="stone b" aria-hidden="true"></span>
@@ -176,19 +176,20 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     <div class="share" aria-hidden="true"><i id="share-a"></i><i id="share-b"></i></div>
   </section>
 
-  <div class="status" id="status" aria-live="polite"><span id="status-text" glass>Ваш ход</span></div>
+  <div class="status" id="status" aria-live="polite"><span id="status-text">Ваш ход</span></div>
 
   <section class="board-wrap" id="board-wrap">
     <svg id="board" class="board-svg" role="application" aria-label="Игровое поле"></svg>
   </section>
 
   <footer class="game-actions">
-    <button class="action" id="act-undo" glass><svg><use href="#i-undo"/></svg><span>Отменить ход</span></button>
-    <button class="action" id="act-hint" glass><svg><use href="#i-bulb"/></svg><span>Подсказка</span></button>
-    <button class="action" id="act-resign" glass><svg><use href="#i-flag"/></svg><span>Сдаться</span></button>
-    <button class="action" id="act-new" glass><svg><use href="#i-refresh"/></svg><span>Заново</span></button>
+    <button data-glass-control="secondary" class="action" id="act-undo"><svg><use href="#i-undo"/></svg><span>Отменить ход</span></button>
+    <button data-glass-control="secondary" class="action" id="act-hint"><svg><use href="#i-bulb"/></svg><span>Подсказка</span></button>
+    <button data-glass-control="secondary" class="action" id="act-resign"><svg><use href="#i-flag"/></svg><span>Сдаться</span></button>
+    <button data-glass-control="secondary" class="action" id="act-new"><svg><use href="#i-refresh"/></svg><span>Заново</span></button>
   </footer>
 </main>
+</liquid-glass>
 
 <!-- Dialogs -->
 <div class="sheet" id="sheet-rules" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
@@ -284,24 +285,26 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 </div>
 
 <div class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <liquid-glass class="settings-scene" backdrop="assets/impulse/glass-dark.svg" dim="0.06">
   <div class="sheet-card">
-    <button class="icon-btn sheet-x" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    <button class="icon-btn sheet-x" data-glass-control="icon" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
     <h2 id="settings-title">Настройки</h2>
     <div class="settings">
-      <div class="set-row"><span id="language-label">Язык</span><div class="seg sm" id="language-seg" role="group" aria-labelledby="language-label"><button type="button" data-language="ru" lang="ru" title="Русский" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-language="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button><button type="button" data-language="zh-CN" lang="zh-CN" title="简体中文" aria-label="简体中文" aria-pressed="false">CH</button></div></div>
-      <div class="set-row"><span>Тема</span><div class="seg sm" id="theme-seg"><button data-theme-set="auto">Авто</button><button data-theme-set="dark">Слива</button><button data-theme-set="midnight">Полночь</button><button data-theme-set="light">Светлая</button></div></div>
-      <label class="set-row"><span>Звук</span><input type="checkbox" class="switch" id="set-sound"></label>
-      <label class="set-row"><span>Вибрация<small>на телефонах</small></span><input type="checkbox" class="switch" id="set-haptics"></label>
-      <label class="set-row"><span>Цифры захвата<small>сколько фишек даст ход</small></span><input type="checkbox" class="switch" id="set-gains"></label>
-      <label class="set-row"><span>Последний ход<small>подсвечивать на поле</small></span><input type="checkbox" class="switch" id="set-last"></label>
-      <div class="set-row"><span>Анимации</span><div class="seg sm" id="speed-seg"><button data-speed="0">Нет</button><button data-speed="1">Быстрые</button><button data-speed="2">Плавные</button></div></div>
+      <div class="set-row"><span id="language-label">Язык</span><div class="seg sm" id="language-seg" role="group" aria-labelledby="language-label"><button data-glass-control="segment" type="button" data-language="ru" lang="ru" title="Русский" aria-label="Русский" aria-pressed="true">RU</button><button data-glass-control="segment" type="button" data-language="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button><button data-glass-control="segment" type="button" data-language="zh-CN" lang="zh-CN" title="简体中文" aria-label="简体中文" aria-pressed="false">CH</button></div></div>
+      <div class="set-row"><span>Тема</span><div class="seg sm" id="theme-seg"><button data-glass-control="segment" data-theme-set="auto">Авто</button><button data-glass-control="segment" data-theme-set="dark">Слива</button><button data-glass-control="segment" data-theme-set="midnight">Полночь</button><button data-glass-control="segment" data-theme-set="light">Светлая</button></div></div>
+      <label class="set-row"><span>Звук</span><span class="glass-switch"><input type="checkbox" class="switch" id="set-sound"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
+      <label class="set-row"><span>Вибрация<small>на телефонах</small></span><span class="glass-switch"><input type="checkbox" class="switch" id="set-haptics"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
+      <label class="set-row"><span>Цифры захвата<small>сколько фишек даст ход</small></span><span class="glass-switch"><input type="checkbox" class="switch" id="set-gains"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
+      <label class="set-row"><span>Последний ход<small>подсвечивать на поле</small></span><span class="glass-switch"><input type="checkbox" class="switch" id="set-last"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
+      <div class="set-row"><span>Анимации</span><div class="seg sm" id="speed-seg"><button data-glass-control="segment" data-speed="0">Нет</button><button data-glass-control="segment" data-speed="1">Быстрые</button><button data-glass-control="segment" data-speed="2">Плавные</button></div></div>
     </div>
     <div class="sign settings-sign"><span>Гексагон <span data-cfg="version">1.0.0</span></span><i></i><span>© <span data-year>2026</span> · Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
   </div>
+  </liquid-glass>
 </div>
 
 <div class="sheet" id="sheet-result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
-  <div class="sheet-card result" glass>
+  <div class="sheet-card result">
     <div class="result-badge" id="result-badge"><svg viewBox="0 0 24 24"><use href="#i-hex"/></svg></div>
     <h2 id="result-title">Победа</h2>
     <p class="lead" id="result-sub"></p>
@@ -362,12 +365,11 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
   </div>
 </div>
 
-</liquid-glass>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="assets/engine.js?v=2.0.0-beta.1"></script>
-<script src="assets/locale.js?v=2.0.0-beta.1"></script>
-<script src="assets/app.js?v=2.0.0-beta.1"></script>
-<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.1"></script>
+<script src="assets/engine.js?v=2.0.0-beta.2"></script>
+<script src="assets/locale.js?v=2.0.0-beta.2"></script>
+<script src="assets/app.js?v=2.0.0-beta.2"></script>
+<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.2"></script>
 </body>
 </html>

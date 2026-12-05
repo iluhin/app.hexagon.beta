@@ -1,10 +1,11 @@
 const PREFIX = 'hexagon-beta-';
-const VERSION = PREFIX + '2.0.0-beta.1';
+const VERSION = PREFIX + '2.0.0-beta.2';
 const CORE = ['./', 'assets/app.css', 'assets/app.js', 'assets/engine.js', 'assets/ai-worker.js',
   'assets/appearance.js', 'assets/locale.js', 'assets/glass-scene.js', 'assets/vendor/liquid-glass.js',
   'assets/fonts/manrope-cyr.woff2', 'assets/fonts/manrope-lat.woff2',
   'assets/impulse/favicon.svg', 'assets/impulse/icon-192.png', 'assets/impulse/icon-512.png', 'assets/impulse/icon-maskable-512.png',
   'assets/impulse/logo.webp', 'assets/impulse/backdrop-plum.webp', 'assets/impulse/backdrop-midnight.webp', 'assets/impulse/backdrop-light.webp',
+  'assets/impulse/glass-dark.svg', 'assets/impulse/glass-light.svg',
   'manifest.webmanifest', 'privacy.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(p => new Request(p, { cache: 'reload' })))).then(() => self.skipWaiting()));

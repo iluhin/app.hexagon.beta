@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="ground" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0a0c1c"/><stop offset=".58" stop-color="#18132d"/><stop offset="1" stop-color="#100b22"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#1c2054"/><stop offset=".44" stop-color="#2963c4"/><stop offset=".75" stop-color="#31327b"/><stop offset="1" stop-color="#201339"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#6c285e"/><stop offset=".54" stop-color="#c06c4d"/><stop offset="1" stop-color="#48224e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ground)" d="M0 0h1440v900H0z"/>
+  <path fill="url(#blue)" d="M-50 605C143 703 291 697 456 550c152-136 259-299 465-298 179 0 359 75 569-60v254c-218 115-379 62-556 58-180-5-283 121-446 250C278 922 101 853-50 774z"/>
+  <path fill="url(#amber)" d="M-55 850c238 111 389-38 574-139 157-85 283-51 468-83 151-26 332-103 507-228v173c-152 122-327 191-491 214-147 21-296-14-474 73-122 60-268 139-434 113z"/>
+  <g fill="none" opacity=".55">
+    <path d="M-40 619C186 739 315 664 483 507s254-260 437-261c213-1 343 64 559-62" stroke="#76aaff" stroke-width="3"/>
+    <path d="M-20 663C164 757 315 714 491 557s283-268 466-260c165 7 339 57 528-62" stroke="#758af4" stroke-width="2"/>
+    <path d="M-38 729C122 822 297 808 478 657s334-278 487-264c178 16 333 39 520-69" stroke="#95a7ff" stroke-width="2"/>
+    <path d="M-30 866c210 74 395-69 566-151 170-82 297-52 457-83 192-37 343-115 514-245" stroke="#f8bc72" stroke-width="3"/>
+    <path d="M121 923c166-29 268-126 446-188 154-54 273-35 435-67 202-40 338-112 489-230" stroke="#ffd29a" stroke-width="2"/>
+    <path d="M295 925c121-57 232-130 360-158 134-28 226-17 365-43 186-34 334-104 483-220" stroke="#e98dba" stroke-width="2"/>
+  </g>
+  <g fill="none" opacity=".27" stroke="#c2b1ff" stroke-width="2">
+    <path d="m1128 40 122 70v141l-122 71-122-71V110z"/><path d="m1277 81 83 48v96l-83 48-84-48v-96z"/>
+    <path d="m690 20 89 52v104l-89 51-89-51V72z"/>
+  </g>
+</svg>

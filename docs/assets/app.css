@@ -715,46 +715,115 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .seg button { min-height: 40px; }
 }
 
-/* Keep the underlying surfaces legible during startup and without WebGL. */
-.impulse-scene {
+/* The shader and CSS fallback share a backdrop with edges that can visibly bend. */
+:root {
+  --lens-backdrop: url(impulse/glass-dark.svg);
+  --lens-tint: rgba(18, 12, 38, .32);
+  --lens-fallback: rgba(24, 17, 47, .83);
+  --lens-edge: rgba(221, 218, 255, .36);
+  --surface-wash: rgba(15, 11, 33, .28);
+  --text-halo: rgba(8, 5, 23, .85);
+  --selected-lens: rgba(106, 106, 224, .52);
+}
+[data-theme="light"] {
+  --lens-backdrop: url(impulse/glass-light.svg);
+  --lens-tint: rgba(255, 249, 238, .47);
+  --lens-fallback: rgba(255, 250, 243, .88);
+  --lens-edge: rgba(79, 47, 105, .37);
+  --surface-wash: rgba(255, 249, 242, .31);
+  --text-halo: rgba(255, 250, 243, .82);
+  --selected-lens: rgba(254, 247, 225, .65);
+}
+.impulse-scene,
+.settings-scene {
   display: block;
   min-height: 0;
-  overflow: visible;
   color: inherit;
-  background: var(--bg) var(--backdrop-art) center / cover no-repeat;
+  background: var(--bg) var(--lens-backdrop) center / cover no-repeat;
 }
-.impulse-scene::part(fallback) { background-image: var(--backdrop-art); }
-.impulse-scene [glass] {
-  --glass-tint: var(--pane-tint);
-  --glass-depth: .7;
-  --glass-dome: .55;
-  --glass-frost: .4;
-  --glass-pull: 1;
-  --glass-press: 1;
-  --glass-chroma: .003;
+.impulse-scene { overflow: visible; }
+.impulse-scene::part(fallback),
+.settings-scene::part(fallback) { background-image: var(--lens-backdrop); }
+.settings-scene { width: min(100%, 520px); border-radius: 28px; overflow: hidden; }
+.settings-scene .sheet-card { width: 100%; max-width: none; border-color: var(--lens-edge); background: var(--surface-wash); }
+.settings-scene .set-row { border-color: var(--lens-edge); }
+.settings-scene .set-row > span { color: var(--ink); text-shadow: 0 1px 5px var(--text-halo); }
+.settings-scene .set-row small { color: var(--ink2); }
+.setup.card, .setup .tabs { background: var(--surface-wash); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.setup .opt-label { color: var(--ink); text-shadow: 0 1px 5px var(--text-halo); }
+.home-foot .sign, .settings-scene .settings-sign { color: var(--ink2); text-shadow: 0 1px 5px var(--text-halo); }
+.seg button[data-glass-control] small { color: var(--ink2); }
+.game-top, .home-top { border-radius: var(--r-lg); padding: 5px 7px; }
+.game .board-wrap { position: relative; }
+.game .board-wrap::before {
+  content: ''; position: absolute; inset: 3%; pointer-events: none; border-radius: 44%;
+  background: radial-gradient(ellipse, var(--bg) 5%, transparent 73%);
 }
-.impulse-scene .home-top[glass], .impulse-scene .home-top[data-glass-panel],
-.impulse-scene .game-top[glass], .impulse-scene .game-top[data-glass-panel] {
-  border-radius: var(--r-lg);
-  padding: 5px 7px;
+.glass-switch { position: relative; flex: 0 0 64px; display: inline-flex; height: 44px; align-items: center; }
+.glass-switch .switch { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 1; cursor: pointer; }
+.switch-track { display: block; position: relative; width: 100%; height: 34px; pointer-events: none; }
+.switch-thumb {
+  display: block; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px;
+  transition: transform .24s var(--spring);
 }
-.impulse-scene .player.pa { --pane-edge: var(--score-a); }
-.impulse-scene .player.pb { --pane-edge: var(--score-b); }
-html body .impulse-scene [glass], html body .impulse-scene [data-glass-panel] {
-  background: var(--card);
-  border: 1px solid var(--pane-edge, var(--card-b));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+.glass-switch .switch:checked + .switch-track .switch-thumb { transform: translateX(30px); }
+.glass-switch .switch:focus-visible + .switch-track { outline: 2px solid var(--accent2); outline-offset: 3px; }
+.glass-switch .switch::after { content: none; }
+
+html body [data-glass-control] {
+  --glass-tint: var(--lens-tint);
+  --glass-depth: 1.4;
+  --glass-dome: 1.45;
+  --glass-ior: 1.48;
+  --glass-frost: .08;
+  --glass-pull: 6;
+  --glass-press: 1.035;
+  --glass-chroma: .011;
+  color: var(--ink);
+  border: 1px solid var(--lens-edge);
+  border-radius: 999px;
+  background: var(--lens-fallback);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 4px 12px rgba(13, 7, 24, .14);
+  backdrop-filter: blur(8px) saturate(1.35);
+  -webkit-backdrop-filter: blur(8px) saturate(1.35);
 }
-html .impulse-scene[data-renderer="webgl"][data-ready] [glass][data-glass-live] {
-  background: var(--pane-scrim);
-  -webkit-backdrop-filter: none;
+html body [data-glass-control="primary"] {
+  --glass-tint: rgba(255, 184, 67, .69);
+  --lens-fallback: rgba(255, 181, 45, .94);
+  --lens-edge: rgba(255, 220, 147, .8);
+  color: #281504;
+}
+html body [data-glass-control="icon"] { border-radius: 50%; }
+html body [data-glass-control][data-glass-live] {
+  background: transparent;
   backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow: 0 1px 4px var(--text-halo);
 }
-html .impulse-scene[data-renderer="webgl"][data-ready] .result[glass][data-glass-live] {
-  background: var(--sheet);
-  background: color-mix(in srgb, var(--sheet) 92%, transparent);
+html body [data-glass-control="primary"][data-glass-live] { text-shadow: 0 1px 2px rgba(255, 230, 177, .46); }
+.btn[data-glass-live]:active { transform: none; }
+html body [data-glass-control]:is(.on, [aria-selected="true"], [aria-pressed="true"]) {
+  --glass-tint: var(--selected-lens);
+  --lens-edge: var(--accent);
+  --lens-fallback: var(--card-hi);
+  box-shadow: inset 0 0 0 1px var(--accent), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+html body [data-glass-control="switch-track"] { --glass-press: 1; }
+html body .switch:checked + [data-glass-control="switch-track"] {
+  --glass-tint: rgba(244, 154, 49, .63);
+  --lens-fallback: #cf7728;
+  --lens-edge: #ffca73;
+}
+html body [data-glass-control="switch-thumb"] {
+  --glass-tint: rgba(255, 247, 222, .64);
+  --lens-fallback: #fff3da;
+  --lens-edge: rgba(255, 247, 222, .83);
+  --glass-pull: 0;
+  --glass-press: 1;
+}
+@media (prefers-reduced-motion: reduce) { .switch-thumb { transition: none; } }
+@media (max-width: 560px) {
+  .settings-scene { width: 100%; border-radius: 28px 28px 0 0; }
 }
 @media (max-width: 560px) {
   #theme-seg { flex-basis: 100%; grid-auto-columns: minmax(0, 1fr); }
@@ -764,7 +833,7 @@ html .impulse-scene[data-renderer="webgl"][data-ready] .result[glass][data-glass
   .top-icons .icon-btn, .home-top .profile-chip, .game-top .icon-btn { min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 380px) {
-  .impulse-scene .home-top[glass], .impulse-scene .home-top[data-glass-panel] { padding-left: 4px; padding-right: 4px; }
+  .home-top { padding-left: 4px; padding-right: 4px; }
   .game-top { gap: 5px; }
   .game-title b { white-space: normal; }
 }
