@@ -148,16 +148,50 @@ body[data-screen="game"] #screen-game { display: flex; }
   font-size: 68px; font-size: clamp(44px, 6.4vw, 92px); color: var(--ink);
 }
 .tagline { margin: 12px 0 0; font-size: 18px; color: var(--ink2); font-weight: 600; }
-.hero-points { display: none; }
+.hero-points {
+  display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 14px 0 0; padding: 0;
+  list-style: none; font-size: 13px; font-weight: 600; color: var(--ink2);
+}
+.hero-points li { display: flex; align-items: baseline; gap: 7px; }
+.hero-points .dot { width: 8px; height: 8px; }
+.hero-points b { color: var(--ink); }
 .dot { width: 10px; height: 10px; display: inline-block; flex: none; clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
 .dot.a { background: linear-gradient(var(--a-hi), var(--a-lo)); }
 .dot.b { background: linear-gradient(var(--b-hi), var(--b-lo)); }
 .dot.c { background: linear-gradient(var(--a-hi), var(--b-lo)); }
 .dot.r { background: conic-gradient(var(--a) 0 50%, var(--b) 0); }
-.hero-art {
-  width: 146px; height: 146px;
-  background: url(impulse/logo.webp) center / contain no-repeat;
-  filter: drop-shadow(0 20px 34px rgba(12, 7, 26, .2));
+.hero-art { position: relative; display: grid; width: 146px; height: 146px; --hero-glow: var(--a-glow); }
+.hero-art[data-hero-lead="azure"] { --hero-glow: var(--b-glow); --hero-sweep: reverse; }
+.hero-art::before {
+  content: ''; position: absolute; inset: 9%; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 66px var(--hero-glow); opacity: .46; transition: box-shadow .6s var(--ease);
+}
+.hero-mark, .hero-demo {
+  grid-area: 1 / 1; position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
+  transition: opacity .65s var(--ease), transform .8s var(--ease), filter .65s var(--ease);
+}
+.hero-mark { background: url(impulse/logo.webp) center / contain no-repeat; }
+.hero-mark::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.hero-demo { opacity: 0; transform: scale(.74); filter: blur(7px); }
+.hero-art[data-hero-state="board"] .hero-mark { opacity: 0; transform: scale(1.13); filter: blur(7px); }
+.hero-art[data-hero-state="board"] .hero-demo { opacity: 1; transform: scale(1); filter: blur(0); }
+@supports (mask-image: url(impulse/logo.webp)) or (-webkit-mask-image: url(impulse/logo.webp)) {
+  .hero-art[data-hero-running][data-hero-state="logo"] .hero-mark::after {
+    background: linear-gradient(132deg, transparent 26%, #ffb456 42%, #fff0c1 47%, #87deff 55%, #4185fc 62%, transparent 76%);
+    background-size: 245% 245%; mix-blend-mode: screen;
+    -webkit-mask: url(impulse/logo.webp) center / contain no-repeat;
+    mask: url(impulse/logo.webp) center / contain no-repeat;
+    animation: hero-initiative 3.8s var(--ease) var(--hero-sweep, normal) both;
+  }
+}
+@keyframes hero-initiative {
+  0% { background-position: 100% 100%; opacity: .4; }
+  45% { opacity: .72; }
+  100% { background-position: 0 0; opacity: .36; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art::before, .hero-mark, .hero-demo { transition: none; }
+  .hero-mark::after { animation: none !important; }
 }
 
 .card { background: var(--card); border: 1px solid var(--card-b); border-radius: var(--r-lg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
@@ -258,8 +292,13 @@ body[data-screen="game"] #screen-game { display: flex; }
 @media (max-width: 520px) {
   .chip-text { display: none; }
   .profile-chip { padding: 0 5px; }
-  .hero { gap: 10px; padding: 0; }
-  .hero-art { width: 76px; height: 76px; width: clamp(62px, 19vw, 92px); height: clamp(62px, 19vw, 92px); }
+  .hero { column-gap: 10px; row-gap: 3px; padding: 0; }
+  .hero-copy { display: contents; }
+  .hero .eyebrow { grid-area: 1 / 1; margin: 0; }
+  .hero .title { grid-area: 2 / 1; }
+  .hero .tagline { grid-area: 3 / 1; margin: 2px 0 0; font-size: clamp(13px, 3.4vw, 16px); }
+  .hero-points { grid-area: 4 / 1 / 5 / -1; margin-top: 7px; gap: 3px 12px; font-size: 12px; }
+  .hero-art { grid-area: 1 / 2 / 4; width: clamp(78px, 24vw, 118px); height: clamp(78px, 24vw, 118px); }
   .eyebrow { font-size: 10px; letter-spacing: .08em; }
   .title { font-size: 10vw; }
   .tagline { margin-top: 10px; }
@@ -703,12 +742,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 /* Совсем невысокие: убираем девиз — он повторяет название. */
 @media (max-width: 520px) and (max-height: 740px) {
-  .tagline { display: none; }
   .home { gap: 12px; }
 }
 /* Совсем маленькие экраны (360×640): без надписи над названием, плотнее. */
 @media (max-width: 520px) and (max-height: 680px) {
-  .eyebrow { display: none; }
+  .hero .eyebrow { font-size: 9px; }
   .home { gap: 10px; }
   .setup { gap: 10px; }
   .seg button small { display: none; }
@@ -840,4 +878,32 @@ html body [data-glass-control="switch-thumb"] {
 @media (min-width: 1000px) and (min-height: 700px) {
   .scoreboard { grid-template-columns: minmax(0, 1fr); }
   .game-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.ambient-flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ambient-flow path {
+  fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 118 882; opacity: 0; animation: ambient-flow 16s linear infinite;
+}
+.ambient-blue { color: #b7d8ff; }
+.ambient-flow .ambient-amber { color: #ffd298; animation-delay: 8s; }
+@keyframes ambient-flow {
+  0%, 62% { opacity: 0; stroke-dashoffset: 135; }
+  69% { opacity: .43; }
+  91% { opacity: .35; }
+  100% { opacity: 0; stroke-dashoffset: -870; }
+}
+body[data-screen="game"] .ambient-flow, body.calm .ambient-flow, body:has(.sheet:not([hidden])) .ambient-flow { display: none; }
+@media (prefers-reduced-motion: reduce) { .ambient-flow { display: none; } }
+
+.rules-scene { width: min(100%, 640px); }
+.rules-scene .sheet-card { background: var(--sheet); }
+html:not([data-theme="light"]) .rules-scene .btn-primary[data-glass-live] {
+  color: #fff6e3;
+  text-shadow: 0 1px 3px #201229;
+}
+@supports (background: color-mix(in srgb, white, transparent)) {
+  .rules-scene .sheet-card {
+    background: linear-gradient(160deg, color-mix(in srgb, var(--sheet) 95%, transparent), color-mix(in srgb, var(--sheet) 62%, transparent));
+  }
 }

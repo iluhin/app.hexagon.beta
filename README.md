@@ -6,26 +6,33 @@ Hexagon is a strategy game about taking over a hexagonal board. Clone a piece in
 
 ## Play the beta
 
-[Play in your browser](https://iluhin.github.io/app.hexagon.beta/). Once the game has loaded, it can also reopen offline on supported browsers.
+[Play Hexagon beta](https://hexagon.iluh.in/beta/). Start a local or online match, sign in to a beta profile, or open the beta leaderboard.
 
-For a local copy, download `hexagon-2.0.0-beta.2-web.zip` from the [Hexagon 2.0 beta 2 pre-release](https://github.com/iluhin/app.hexagon.beta/releases/tag/v2.0.0-beta.2) and unpack it. In the directory containing `index.html`, start a local server with Python 3 and open `http://localhost:8080/` in your browser.
+The [offline-capable browser mirror](https://iluhin.github.io/app.hexagon.beta/) runs local matches and links to the hosted beta for online play and profiles.
+
+For a local copy, download `hexagon-2.0.0-beta.3-web.zip` from the [Hexagon 2.0 beta 3 pre-release](https://github.com/iluhin/app.hexagon.beta/releases/tag/v2.0.0-beta.3) and unpack it. In the directory containing `index.html`, start a local server with Python 3 and open `http://localhost:8080/` in your browser.
 
 ```sh
 python -m http.server 8080
 ```
 
-Play against the computer or share the device with a second player. The standalone preview uses local matches. For online matches, use the [stable edition](https://hexagon.iluh.in/).
+Beta profiles and leaderboard scores belong to the beta. The [stable edition](https://hexagon.iluh.in/) has its own profiles and ratings.
 
 ## What’s new
 
 - The Impulse design brings new artwork, redesigned boards and three themes.
-- Liquid Glass refracts the scene behind buttons, mode tabs, settings segments, and switches. Devices without WebGL render those controls with a frosted surface.
+- The home screen alternates between the animated Impulse mark and a demo match, with a guide to cloning, jumping and capturing.
+- Liquid Glass refracts the scene behind buttons, mode tabs, settings controls and the How to Play confirmation. Devices without WebGL render those controls with a frosted surface.
 - Choose Russian, English or Simplified Chinese in Settings.
 
 <details>
 <summary>Screenshots</summary>
 
 ![Desktop mode selection in the Plum theme](media/desktop-home.jpg)
+
+![Demo match on the home screen](media/hero-board.jpg)
+
+![Glass confirmation button in How to Play](media/desktop-rules.jpg)
 
 ![Glass language, theme, speed and toggle controls](media/desktop-settings.jpg)
 

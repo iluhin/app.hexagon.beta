@@ -1,6 +1,7 @@
 (function () {
   var prefs = {};
-  var prefix = window.HEX_CONFIG && window.HEX_CONFIG.standalone ? 'hexagon.beta.' : 'hx1.';
+  var config = window.HEX_CONFIG;
+  var prefix = config && (config.standalone || config.beta) ? 'hexagon.beta.' : 'hx1.';
   try { prefs = JSON.parse(localStorage.getItem(prefix + 'prefs') || '{}') || {}; } catch (_) {}
   var theme = prefs.theme;
   if (theme !== 'dark' && theme !== 'midnight' && theme !== 'light') {
