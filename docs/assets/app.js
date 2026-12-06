@@ -83,7 +83,7 @@
     set: function (k, v) { try { localStorage.setItem(storagePrefix + k, JSON.stringify(v)); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(storagePrefix + k); } catch (e) {} }
   };
-  var prefs = Object.assign({ theme: 'auto', language: 'ru', sound: true, haptics: true, gains: true, last: true, speed: 2,
+  var prefs = Object.assign({ theme: 'auto', language: 'ru', liquidGlass: false, sound: true, haptics: true, gains: true, last: true, speed: 2,
     mode: 'cpu', level: CFG.level || 2, side: 1, size: CFG.size || 5 }, store.get('prefs', {}));
   prefs.language = locale.normalize(prefs.language);
   function savePrefs() { store.set('prefs', prefs); }
@@ -1252,6 +1252,7 @@
     });
     qa('#theme-seg button').forEach(function (b) { b.classList.toggle('on', b.dataset.themeSet === prefs.theme); });
     qa('#speed-seg button').forEach(function (b) { b.classList.toggle('on', +b.dataset.speed === prefs.speed); });
+    $('set-glass').checked = prefs.liquidGlass === true;
     $('set-sound').checked = prefs.sound; $('set-haptics').checked = prefs.haptics;
     $('set-gains').checked = prefs.gains; $('set-last').checked = prefs.last;
   }
@@ -1271,6 +1272,11 @@
     };
   });
   qa('#theme-seg button').forEach(function (b) { b.onclick = function () { prefs.theme = b.dataset.themeSet; savePrefs(); applyTheme(); syncSettings(); }; });
+  $('set-glass').onchange = function () {
+    prefs.liquidGlass = this.checked;
+    savePrefs();
+    document.documentElement.dataset.liquidGlass = this.checked ? 'on' : 'off';
+  };
   qa('#speed-seg button').forEach(function (b) { b.onclick = function () { prefs.speed = +b.dataset.speed; savePrefs(); syncSettings(); document.body.classList.toggle('calm', !prefs.speed); heroDemo.sync(); }; });
   [['set-sound', 'sound'], ['set-haptics', 'haptics'], ['set-gains', 'gains'], ['set-last', 'last']].forEach(function (x) {
     $(x[0]).onchange = function () { prefs[x[1]] = this.checked; savePrefs(); syncSoundBtn(); if (G && board) { select(G.selected); if (G.last) board.setLast(G.last.from, G.last.to, G.last.type); else board.setLast(-1, -1); } };

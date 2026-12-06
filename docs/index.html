@@ -14,11 +14,11 @@
 <link rel="apple-touch-icon" href="assets/impulse/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.4">
+<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.5">
 <script>
-window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.4","betaUrl":"https://hexagon.iluh.in/beta/"};
+window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.5","betaUrl":"https://hexagon.iluh.in/beta/"};
 </script>
-<script src="assets/appearance.js?v=2.0.0-beta.4"></script>
+<script src="assets/appearance.js?v=2.0.0-beta.5"></script>
 </head>
 <body data-screen="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,7 +59,7 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 
 <div class="notice" id="notice" hidden><svg class="notice-ic" aria-hidden="true"><use href="#i-info"/></svg><span id="notice-text"></span><a class="notice-btn" id="notice-btn" target="_blank" rel="noopener" hidden></a><button class="icon-btn sm" id="notice-close" aria-label="Скрыть"><svg><use href="#i-close"/></svg></button></div>
 
-<liquid-glass class="impulse-scene" backdrop="assets/impulse/glass-dark.svg" dim="0.06">
+<div class="impulse-scene" data-glass-scene>
 <svg class="ambient-flow" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <path class="ambient-blue" pathLength="1000" d="M-40 619C186 739 315 664 483 507s254-260 437-261c213-1 343 64 559-62"/>
   <path class="ambient-amber" pathLength="1000" d="M-30 866c210 74 395-69 566-151 170-82 297-52 457-83 192-37 343-115 514-245"/>
@@ -156,7 +156,7 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     <div class="foot-text" id="footer-text" data-cfg="footer" hidden></div>
     <a class="app-link" id="app-link" href="download.php"><span class="app-link-ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span id="app-link-text">Приложение для телефона и Windows</span><svg class="app-link-go" aria-hidden="true"><use href="#i-back"/></svg></a>
     <div class="sign"><span>© <span data-year>2026</span> Гексагон</span><i></i><span>Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
-    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.4</span></div>
+    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.5</span></div>
   </footer>
 </main>
 
@@ -196,11 +196,11 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     <button data-glass-control="secondary" class="action" id="act-new"><svg><use href="#i-refresh"/></svg><span>Заново</span></button>
   </footer>
 </main>
-</liquid-glass>
+</div>
 
 <!-- Dialogs -->
 <div class="sheet" id="sheet-rules" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
-  <liquid-glass class="settings-scene rules-scene" backdrop="assets/impulse/glass-dark.svg" dim="0.06">
+  <div class="settings-scene rules-scene" data-glass-scene>
   <div class="sheet-card wide">
     <button class="icon-btn sheet-x" data-glass-control="icon" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
     <h2 id="rules-title">Как играть</h2>
@@ -218,7 +218,7 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     </ul>
     <button class="btn btn-primary wide-btn" data-glass-control="primary" data-close>Понятно</button>
   </div>
-  </liquid-glass>
+  </div>
 </div>
 
 <div class="sheet" id="sheet-rank" role="dialog" aria-modal="true" aria-labelledby="rank-title" hidden>
@@ -294,13 +294,14 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 </div>
 
 <div class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
-  <liquid-glass class="settings-scene" backdrop="assets/impulse/glass-dark.svg" dim="0.06">
+  <div class="settings-scene" data-glass-scene>
   <div class="sheet-card">
     <button class="icon-btn sheet-x" data-glass-control="icon" data-close aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
     <h2 id="settings-title">Настройки</h2>
     <div class="settings">
       <div class="set-row"><span id="language-label">Язык</span><div class="seg sm" id="language-seg" role="group" aria-labelledby="language-label"><button data-glass-control="segment" type="button" data-language="ru" lang="ru" title="Русский" aria-label="Русский" aria-pressed="true">RU</button><button data-glass-control="segment" type="button" data-language="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button><button data-glass-control="segment" type="button" data-language="zh-CN" lang="zh-CN" title="简体中文" aria-label="简体中文" aria-pressed="false">CH</button></div></div>
       <div class="set-row"><span>Тема</span><div class="seg sm" id="theme-seg"><button data-glass-control="segment" data-theme-set="auto">Авто</button><button data-glass-control="segment" data-theme-set="dark">Слива</button><button data-glass-control="segment" data-theme-set="midnight">Полночь</button><button data-glass-control="segment" data-theme-set="light">Светлая</button></div></div>
+      <label class="set-row"><span>Liquid Glass</span><span class="glass-switch"><input type="checkbox" role="switch" class="switch" id="set-glass"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
       <label class="set-row"><span>Звук</span><span class="glass-switch"><input type="checkbox" class="switch" id="set-sound"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
       <label class="set-row"><span>Вибрация<small>на телефонах</small></span><span class="glass-switch"><input type="checkbox" class="switch" id="set-haptics"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
       <label class="set-row"><span>Цифры захвата<small>сколько фишек даст ход</small></span><span class="glass-switch"><input type="checkbox" class="switch" id="set-gains"><span class="switch-track" data-glass-control="switch-track" aria-hidden="true"><span class="switch-thumb" data-glass-control="switch-thumb"></span></span></span></label>
@@ -309,7 +310,7 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     </div>
     <div class="sign settings-sign"><span>Гексагон <span data-cfg="version">1.0.0</span></span><i></i><span>© <span data-year>2026</span> · Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
   </div>
-  </liquid-glass>
+  </div>
 </div>
 
 <div class="sheet" id="sheet-result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
@@ -376,9 +377,9 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="assets/engine.js?v=2.0.0-beta.4"></script>
-<script src="assets/locale.js?v=2.0.0-beta.4"></script>
-<script src="assets/app.js?v=2.0.0-beta.4"></script>
-<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.4"></script>
+<script src="assets/engine.js?v=2.0.0-beta.5"></script>
+<script src="assets/locale.js?v=2.0.0-beta.5"></script>
+<script src="assets/app.js?v=2.0.0-beta.5"></script>
+<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.5"></script>
 </body>
 </html>

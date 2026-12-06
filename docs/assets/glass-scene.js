@@ -1,6 +1,5 @@
-import './vendor/liquid-glass.js';
-
 const page = document.documentElement;
+const shells = [...document.querySelectorAll('[data-glass-scene]')];
 const priority = { primary: 0, tab: 1, 'switch-track': 2, 'switch-thumb': 3, segment: 5, secondary: 6, icon: 7, option: 8 };
 
 function rank(control) {
@@ -8,8 +7,17 @@ function rank(control) {
   return priority[control.dataset.glassControl];
 }
 
-for (const scene of document.querySelectorAll('.impulse-scene, .settings-scene')) {
-  const controls = [...scene.querySelectorAll('[data-glass-control]')];
+function replaceShell(from, to) {
+  const active = document.activeElement;
+  const restoreFocus = from.contains(active);
+  to.append(...from.childNodes);
+  from.replaceWith(to);
+  if (restoreFocus) active.focus({ preventScroll: true });
+}
+
+function mount(neutral) {
+  const scene = document.createElement('liquid-glass');
+  scene.className = neutral.className;
 
   const updateBackdrop = () => {
     const light = page.dataset.theme === 'light';
@@ -17,6 +25,10 @@ for (const scene of document.querySelectorAll('.impulse-scene, .settings-scene')
     if (scene.getAttribute('backdrop') !== backdrop) scene.setAttribute('backdrop', backdrop);
     scene.setAttribute('dim', light ? '0.02' : '0.06');
   };
+
+  updateBackdrop();
+  replaceShell(neutral, scene);
+  const controls = [...scene.querySelectorAll('[data-glass-control]')];
 
   const updateControls = () => {
     const ready = scene.dataset.renderer === 'webgl' && scene.hasAttribute('data-ready');
@@ -32,7 +44,6 @@ for (const scene of document.querySelectorAll('.impulse-scene, .settings-scene')
     }
   };
 
-  updateBackdrop();
   updateControls();
   const theme = new MutationObserver(updateBackdrop);
   theme.observe(page, { attributeFilter: ['data-theme'] });
@@ -50,4 +61,30 @@ for (const scene of document.querySelectorAll('.impulse-scene, .settings-scene')
     if (control.dataset.glassControl === 'segment') layout.observe(control, { attributeFilter: ['class', 'aria-pressed'] });
   }
   window.addEventListener('resize', scheduleUpdate);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    theme.disconnect();
+    layout.disconnect();
+    window.removeEventListener('resize', scheduleUpdate);
+    for (const control of controls) {
+      control.removeAttribute('glass');
+      control.removeAttribute('data-glass-live');
+    }
+    replaceShell(scene, neutral);
+  };
 }
+
+let mounted = [];
+async function syncGlass() {
+  if (page.dataset.liquidGlass !== 'on') {
+    for (const unmount of mounted) unmount();
+    mounted = [];
+    return;
+  }
+  try { await import('./vendor/liquid-glass.js'); } catch { return; }
+  if (page.dataset.liquidGlass === 'on' && !mounted.length) mounted = shells.map(mount);
+}
+
+new MutationObserver(syncGlass).observe(page, { attributeFilter: ['data-liquid-glass'] });
+syncGlass();
