@@ -826,8 +826,9 @@ html body [data-glass-control] {
   -webkit-backdrop-filter: blur(8px) saturate(1.35);
 }
 html body [data-glass-control="primary"] {
-  --glass-tint: rgba(255, 184, 67, .69);
-  --lens-fallback: rgba(255, 181, 45, .94);
+  --glass-tint: rgba(255, 185, 49, .85);
+  --glass-frost: .03;
+  --lens-fallback: #ffba37;
   --lens-edge: rgba(255, 220, 147, .8);
   color: #281504;
 }
@@ -838,7 +839,12 @@ html body [data-glass-control][data-glass-live] {
   -webkit-backdrop-filter: none;
   text-shadow: 0 1px 4px var(--text-halo);
 }
-html body [data-glass-control="primary"][data-glass-live] { text-shadow: 0 1px 2px rgba(255, 230, 177, .46); }
+html body [data-glass-control="primary"][data-glass-live] {
+  /* The shader bends the light underneath a translucent amber surface. */
+  background-color: rgba(255, 177, 42, var(--amber-coat, .69));
+  background-image: linear-gradient(180deg, rgba(255, 224, 144, .27), transparent 80%);
+  text-shadow: 0 1px 2px rgba(255, 230, 177, .46);
+}
 .btn[data-glass-live]:active { transform: none; }
 html body [data-glass-control]:is(.on, [aria-selected="true"], [aria-pressed="true"]) {
   --glass-tint: var(--selected-lens);
@@ -896,12 +902,8 @@ html body [data-glass-control="switch-thumb"] {
 body[data-screen="game"] .ambient-flow, body.calm .ambient-flow, body:has(.sheet:not([hidden])) .ambient-flow { display: none; }
 @media (prefers-reduced-motion: reduce) { .ambient-flow { display: none; } }
 
-.rules-scene { width: min(100%, 640px); }
+.rules-scene { width: min(100%, 640px); --amber-coat: .74; }
 .rules-scene .sheet-card { background: var(--sheet); }
-html:not([data-theme="light"]) .rules-scene .btn-primary[data-glass-live] {
-  color: #fff6e3;
-  text-shadow: 0 1px 3px #201229;
-}
 @supports (background: color-mix(in srgb, white, transparent)) {
   .rules-scene .sheet-card {
     background: linear-gradient(160deg, color-mix(in srgb, var(--sheet) 95%, transparent), color-mix(in srgb, var(--sheet) 62%, transparent));
