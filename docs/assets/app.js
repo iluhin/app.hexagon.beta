@@ -157,7 +157,6 @@
       document.querySelector('.top-icons [data-open="rank"]').hidden = true;
       $('profile-chip').hidden = true;
     }
-    if (CFG.standalone || CFG.beta) $('app-link').hidden = true;
     if (CFG.online === false && prefs.mode === 'online') setMode('cpu');
     var nt = CFG.notices || {}, bar = nt.bar, msg = nt.msg;
     if (bar && store.get('bar', '') !== bar.id) {
