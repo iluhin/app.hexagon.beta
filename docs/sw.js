@@ -1,5 +1,5 @@
 const PREFIX = 'hexagon-beta-';
-const VERSION = PREFIX + '2.0.0-beta.6';
+const VERSION = PREFIX + '2.0.0-beta.7';
 const CORE = ['./', 'assets/app.css', 'assets/app.js', 'assets/engine.js', 'assets/ai-worker.js',
   'assets/appearance.js', 'assets/locale.js', 'assets/glass-scene.js', 'assets/vendor/liquid-glass.js',
   'assets/fonts/manrope-cyr.woff2', 'assets/fonts/manrope-lat.woff2',

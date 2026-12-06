@@ -1,6 +1,6 @@
 const page = document.documentElement;
 const shells = [...document.querySelectorAll('[data-glass-scene]')];
-const priority = { primary: 0, tab: 1, 'switch-track': 2, 'switch-thumb': 3, segment: 5, secondary: 6, icon: 7, option: 8 };
+const priority = { primary: 0, tab: 1, 'switch-track': 2, 'switch-thumb': 3, segment: 5, secondary: 6, icon: 7, score: 8, option: 9 };
 
 function rank(control) {
   if (control.dataset.glassControl === 'segment' && control.matches('.on, [aria-pressed="true"]')) return 4;
@@ -32,7 +32,7 @@ function mount(neutral) {
 
   const updateControls = () => {
     const ready = scene.dataset.renderer === 'webgl' && scene.hasAttribute('data-ready');
-    const visible = ready ? controls.filter(control => control.getClientRects().length > 0) : [];
+    const visible = ready ? controls.filter(control => !control.disabled && control.getClientRects().length > 0) : [];
     const candidates = new Set(visible);
     for (const control of controls) control.toggleAttribute('glass', candidates.has(control));
     const budget = ready ? scene.panes.length : 0;
@@ -54,7 +54,7 @@ function mount(neutral) {
   };
   const layout = new MutationObserver(scheduleUpdate);
   layout.observe(document.body, { attributeFilter: ['data-screen'] });
-  layout.observe(scene, { subtree: true, attributeFilter: ['hidden', 'data-mode', 'data-renderer', 'data-ready'] });
+  layout.observe(scene, { subtree: true, attributeFilter: ['disabled', 'hidden', 'data-mode', 'data-renderer', 'data-ready'] });
   const dialog = scene.closest('.sheet');
   if (dialog) layout.observe(dialog, { attributeFilter: ['hidden'] });
   for (const control of controls) {

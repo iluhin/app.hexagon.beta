@@ -14,11 +14,11 @@
 <link rel="apple-touch-icon" href="assets/impulse/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.6">
+<link rel="stylesheet" href="assets/app.css?v=2.0.0-beta.7">
 <script>
-window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.6","betaUrl":"https://hexagon.iluh.in/beta/"};
+window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле. Перекрась всё.","size":5,"level":2,"standalone":true,"online":false,"guests":false,"register":false,"version":"2.0.0-beta.7","betaUrl":"https://hexagon.iluh.in/beta/"};
 </script>
-<script src="assets/appearance.js?v=2.0.0-beta.6"></script>
+<script src="assets/appearance.js?v=2.0.0-beta.7"></script>
 </head>
 <body data-screen="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -99,6 +99,7 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     </div>
   </section>
 
+  <div class="setup-slot">
   <section class="setup card" aria-label="Новая партия">
     <div class="resume" id="resume" hidden>
       <div><b>Незаконченная партия</b><small id="resume-sub"></small></div>
@@ -151,12 +152,13 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 
     <button data-glass-control="primary" class="btn btn-primary btn-xl" id="start-btn" data-for="cpu pvp"><svg class="solid"><use href="#i-play"/></svg><span>Играть</span></button>
   </section>
+  </div>
 
   <footer class="home-foot">
     <div class="foot-text" id="footer-text" data-cfg="footer" hidden></div>
     <a class="app-link" id="app-link" href="download.php"><span class="app-link-ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span id="app-link-text">Приложение для телефона и Windows</span><svg class="app-link-go" aria-hidden="true"><use href="#i-back"/></svg></a>
     <div class="sign"><span>© <span data-year>2026</span> Гексагон</span><i></i><span>Разработка <a href="https://iluh.in" target="_blank" rel="noopener">@iluhin</a></span></div>
-    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.6</span></div>
+    <div class="sign foot-meta"><a href="privacy.html">Конфиденциальность</a><i></i><span class="home-ver" id="home-ver" aria-label="Версия">Версия 2.0.0-beta.7</span></div>
   </footer>
 </main>
 
@@ -170,12 +172,12 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
   </header>
 
   <section class="scoreboard" aria-label="Счёт">
-    <div class="player pa" id="player-a">
+    <div class="player pa" id="player-a" data-glass-control="score">
       <span class="stone a" aria-hidden="true"></span>
       <div class="pinfo"><b id="name-a">Янтарь</b><small id="role-a">Вы</small></div>
       <strong class="pscore" id="score-a">3</strong>
     </div>
-    <div class="player pb" id="player-b">
+    <div class="player pb" id="player-b" data-glass-control="score">
       <strong class="pscore" id="score-b">3</strong>
       <div class="pinfo"><b id="name-b">Лазурь</b><small id="role-b">Компьютер</small></div>
       <span class="stone b" aria-hidden="true"></span>
@@ -314,6 +316,7 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 </div>
 
 <div class="sheet" id="sheet-result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+  <div class="settings-scene result-scene" data-glass-scene>
   <div class="sheet-card result">
     <div class="result-badge" id="result-badge"><svg viewBox="0 0 24 24"><use href="#i-hex"/></svg></div>
     <h2 id="result-title">Победа</h2>
@@ -322,10 +325,11 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
     <p class="result-extra" id="result-extra"></p>
     <p class="result-why" id="result-why" hidden><button class="text-link" data-open="elo">Почему столько?</button></p>
     <div class="result-actions">
-      <button class="btn btn-primary" id="result-again"><svg><use href="#i-refresh"/></svg><span>Ещё партию</span></button>
-      <button class="btn btn-ghost" id="result-view">Посмотреть поле</button>
-      <button class="btn btn-ghost" id="result-menu">В меню</button>
+      <button data-glass-control="primary" class="btn btn-primary" id="result-again"><svg><use href="#i-refresh"/></svg><span>Ещё партию</span></button>
+      <button data-glass-control="secondary" class="btn btn-ghost" id="result-view">Посмотреть поле</button>
+      <button data-glass-control="secondary" class="btn btn-ghost" id="result-menu">В меню</button>
     </div>
+  </div>
   </div>
 </div>
 
@@ -377,9 +381,9 @@ window.HEX_CONFIG={"title":"Гексагон","tagline":"Захвати поле
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="assets/engine.js?v=2.0.0-beta.6"></script>
-<script src="assets/locale.js?v=2.0.0-beta.6"></script>
-<script src="assets/app.js?v=2.0.0-beta.6"></script>
-<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.6"></script>
+<script src="assets/engine.js?v=2.0.0-beta.7"></script>
+<script src="assets/locale.js?v=2.0.0-beta.7"></script>
+<script src="assets/app.js?v=2.0.0-beta.7"></script>
+<script type="module" src="assets/glass-scene.js?v=2.0.0-beta.7"></script>
 </body>
 </html>

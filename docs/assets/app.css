@@ -211,6 +211,7 @@ body[data-screen="game"] #screen-game { display: flex; }
 }
 
 .card { background: var(--card); border: 1px solid var(--card-b); border-radius: var(--r-lg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+.setup-slot { display: contents; }
 .setup { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
 .resume { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border-radius: var(--r); background: linear-gradient(90deg, rgba(165, 139, 255, .16), transparent); border: 1px solid var(--card-b); }
 .resume b { display: block; }
@@ -310,7 +311,7 @@ body[data-screen="game"] #screen-game { display: flex; }
   .hero .title { font-size: clamp(42px, 6.15vw, 106px); font-size: clamp(40px, 15cqi, 106px); }
   .hero .tagline { margin-top: 15px; font-size: clamp(17px, 1.6vw, 22px); }
   .hero-points { margin-top: 17px; font-size: 14px; }
-  .setup { grid-area: 2 / 2; align-self: center; }
+  .setup-slot { display: block; grid-area: 2 / 2; align-self: center; min-height: var(--hx-setup-height, 0px); }
   .home-foot { grid-area: 3 / 1 / 4 / -1; }
 }
 @media (max-width: 520px) {
@@ -865,6 +866,19 @@ html[data-liquid-glass="on"] body [data-glass-control="primary"] {
   color: #281504;
 }
 html[data-liquid-glass="on"] body [data-glass-control="icon"] { border-radius: 50%; }
+html[data-liquid-glass="on"] body [data-glass-control="score"] {
+  --lens-fallback: var(--surface-wash);
+  border-radius: 18px;
+  border-color: var(--team-edge);
+  text-shadow: 0 1px 5px var(--text-halo);
+}
+.player.pa { --team-edge: var(--score-a); }
+.player.pb { --team-edge: var(--score-b); }
+.player.pa.turn { --team-edge: var(--a); }
+.player.pb.turn { --team-edge: var(--b); }
+html[data-liquid-glass="on"] body [data-glass-control="score"].turn {
+  box-shadow: inset 0 0 0 1px var(--team-edge), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
 html[data-liquid-glass="on"] body [data-glass-control][data-glass-live] {
   background: transparent;
   backdrop-filter: none;
@@ -884,18 +898,34 @@ html[data-liquid-glass="on"] body [data-glass-control]:is(.on, [aria-selected="t
   --lens-fallback: var(--card-hi);
   box-shadow: inset 0 0 0 1px var(--accent), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
-html[data-liquid-glass="on"] body [data-glass-control="switch-track"] { --glass-press: 1; }
-html[data-liquid-glass="on"] body .switch:checked + [data-glass-control="switch-track"] {
-  --glass-tint: rgba(244, 154, 49, .63);
-  --lens-fallback: #cf7728;
-  --lens-edge: #ffca73;
-}
-html[data-liquid-glass="on"] body [data-glass-control="switch-thumb"] {
-  --glass-tint: rgba(255, 247, 222, .64);
-  --lens-fallback: #fff3da;
-  --lens-edge: rgba(255, 247, 222, .83);
+html[data-liquid-glass="on"] body :is([data-glass-control="switch-track"], [data-glass-control="switch-thumb"]) {
+  --glass-depth: .75;
+  --glass-dome: .9;
+  --glass-frost: 0;
   --glass-pull: 0;
   --glass-press: 1;
+  --glass-tint: rgba(165, 152, 187, .12);
+  --lens-fallback: rgba(165, 152, 187, .12);
+}
+html[data-liquid-glass="on"] body :is([data-glass-control="switch-track"], [data-glass-control="switch-thumb"]):not([data-glass-live]) {
+  backdrop-filter: blur(2px) saturate(1.15);
+  -webkit-backdrop-filter: blur(2px) saturate(1.15);
+}
+html[data-theme="light"][data-liquid-glass="on"] body :is([data-glass-control="switch-track"], [data-glass-control="switch-thumb"]) {
+  --lens-edge: rgba(79, 47, 105, .66);
+}
+html[data-liquid-glass="on"] body .switch:checked + [data-glass-control="switch-track"] {
+  --glass-tint: rgba(255, 171, 49, .24);
+  --lens-fallback: rgba(255, 171, 49, .19);
+  --lens-edge: #ffca73;
+}
+html[data-theme="light"][data-liquid-glass="on"] body .switch:checked + [data-glass-control="switch-track"] {
+  --lens-edge: #99600d;
+}
+html[data-liquid-glass="on"] body [data-glass-control="switch-thumb"] {
+  --glass-tint: rgba(255, 247, 234, .14);
+  --lens-fallback: rgba(255, 247, 234, .17);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .76), 0 2px 6px rgba(13, 7, 24, .24);
 }
 @media (prefers-reduced-motion: reduce) { .switch-thumb { transition: none; } }
 @media (max-width: 560px) {
@@ -936,8 +966,12 @@ body[data-screen="game"] .ambient-flow, body.calm .ambient-flow, body:has(.sheet
 
 .rules-scene { width: min(100%, 640px); --amber-coat: .74; }
 .rules-scene .sheet-card { background: var(--sheet); }
+.result-scene { width: min(100%, 440px); }
+.result-scene:not(liquid-glass) { background: none; overflow: visible; }
+.result-scene .result { overflow-y: auto; }
+@media (max-width: 560px) { .result-scene { width: 100%; } }
 @supports (background: color-mix(in srgb, white, transparent)) {
-  [data-liquid-glass="on"] .rules-scene .sheet-card {
+  [data-liquid-glass="on"] :is(.rules-scene, .result-scene) .sheet-card {
     background: linear-gradient(160deg, color-mix(in srgb, var(--sheet) 95%, transparent), color-mix(in srgb, var(--sheet) 62%, transparent));
   }
 }

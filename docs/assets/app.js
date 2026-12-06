@@ -547,18 +547,24 @@
      Главная: выбор режима
      ================================================================ */
   var setup = document.querySelector('.setup');
-  /**
-   * Главная на телефоне: свободное место по высоте делится поровну — над
-   * заголовком, над карточкой и над подвалом. Считаем по самому высокому
-   * режиму карточки, чтобы при переключении режимов ничего не сдвигалось:
-   * у коротких режимов освобождается место только под карточкой.
-   */
+  // Use the tallest mode to anchor the tabs while the card fits its active mode.
   function homeLayout() {
     var home = $('screen-home'), root = document.documentElement;
-    if (!home || window.innerWidth > 520 || document.body.dataset.screen !== 'home') { root.style.removeProperty('--hx-space'); return; }
+    var mobile = window.innerWidth <= 520, desktop = window.innerWidth >= 900;
+    if ((!mobile && !desktop) || document.body.dataset.screen !== 'home') { root.style.removeProperty('--hx-space'); return; }
     root.style.setProperty('--hx-space', '0px');
     var cur = setup.dataset.mode, best = cur, tallest = 0;
-    ['cpu', 'pvp', 'online'].forEach(function (m) { setup.dataset.mode = m; if (setup.offsetHeight > tallest) { tallest = setup.offsetHeight; best = m; } });
+    var modes = CFG.online === false ? ['cpu', 'pvp'] : ['cpu', 'pvp', 'online'];
+    modes.forEach(function (m) {
+      setup.dataset.mode = m;
+      var height = setup.getBoundingClientRect().height;
+      if (height > tallest) { tallest = height; best = m; }
+    });
+    if (desktop) {
+      setup.dataset.mode = cur;
+      home.style.setProperty('--hx-setup-height', tallest + 'px');
+      return;
+    }
     setup.dataset.mode = best;
     // при самом высоком режиме: всё, что между карточкой и подвалом, сверх обычного промежутка
     var foot = home.querySelector('.home-foot');
@@ -1481,6 +1487,7 @@
   setMode(CFG.online === false && prefs.mode === 'online' ? 'cpu' : prefs.mode);
   syncSetup(); syncSoundBtn(); applyConfig(); updateProfileUI();
   show('home');
+  homeLayout();
   otaAlive();          // интерфейс построен — ревизия компонентов рабочая
   if (!CFG.standalone) loadState().then(function () {
     checkUpdate();

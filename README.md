@@ -10,7 +10,7 @@ Hexagon is a strategy game about taking over a hexagonal board. Clone a piece in
 
 The [offline-capable browser mirror](https://iluhin.github.io/app.hexagon.beta/) runs local matches and links to the hosted beta for online play and profiles.
 
-For a local copy, download `hexagon-2.0.0-beta.6-web.zip` from the [Hexagon 2.0 beta 6 pre-release](https://github.com/iluhin/app.hexagon.beta/releases/tag/v2.0.0-beta.6) and unpack it. In the directory containing `index.html`, start a local server with Python 3 and open `http://localhost:8080/` in your browser.
+For a local copy, download `hexagon-2.0.0-beta.7-web.zip` from the [Hexagon 2.0 beta 7 pre-release](https://github.com/iluhin/app.hexagon.beta/releases/tag/v2.0.0-beta.7) and unpack it. In the directory containing `index.html`, start a local server with Python 3 and open `http://localhost:8080/` in your browser.
 
 ```sh
 python -m http.server 8080
