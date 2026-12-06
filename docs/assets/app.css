@@ -180,12 +180,8 @@ body[data-screen="game"] #screen-game { display: flex; }
 .dot.b { background: linear-gradient(var(--b-hi), var(--b-lo)); }
 .dot.c { background: linear-gradient(var(--a-hi), var(--b-lo)); }
 .dot.r { background: conic-gradient(var(--a) 0 50%, var(--b) 0); }
-.hero-art { position: relative; display: grid; width: 146px; height: 146px; --hero-glow: var(--a-glow); }
-.hero-art[data-hero-lead="azure"] { --hero-glow: var(--b-glow); --hero-sweep: reverse; }
-.hero-art::before {
-  content: ''; position: absolute; inset: 9%; border-radius: 50%; pointer-events: none;
-  box-shadow: 0 0 66px var(--hero-glow); opacity: .46; transition: box-shadow .6s var(--ease);
-}
+.hero-art { position: relative; display: grid; width: 146px; height: 146px; }
+.hero-art[data-hero-lead="azure"] { --hero-sweep: reverse; }
 .hero-mark, .hero-demo {
   grid-area: 1 / 1; position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
   transition: opacity .65s var(--ease), transform .8s var(--ease), filter .65s var(--ease);
@@ -210,7 +206,7 @@ body[data-screen="game"] #screen-game { display: flex; }
   100% { background-position: 0 0; opacity: .36; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-art::before, .hero-mark, .hero-demo { transition: none; }
+  .hero-mark, .hero-demo { transition: none; }
   .hero-mark::after { animation: none !important; }
 }
 
@@ -308,13 +304,13 @@ body[data-screen="game"] #screen-game { display: flex; }
   }
   body[data-screen="home"] #screen-home { display: grid; }
   .home-top { grid-column: 1 / -1; }
-  .hero { grid-area: 2 / 1; grid-template-columns: minmax(0, 1fr); align-self: start; gap: clamp(12px, 2vh, 24px); padding: 0; }
+  .hero { grid-area: 2 / 1; grid-template-columns: minmax(0, 1fr); align-self: center; gap: clamp(12px, 2vh, 24px); padding: 0; }
   .hero-copy { min-width: 0; container-type: inline-size; }
   .hero-art { order: -1; justify-self: start; width: min(100%, clamp(238px, 23vw, 352px)); height: auto; aspect-ratio: 1; }
   .hero .title { font-size: clamp(42px, 6.15vw, 106px); font-size: clamp(40px, 15cqi, 106px); }
   .hero .tagline { margin-top: 15px; font-size: clamp(17px, 1.6vw, 22px); }
   .hero-points { margin-top: 17px; font-size: 14px; }
-  .setup { grid-area: 2 / 2; align-self: start; }
+  .setup { grid-area: 2 / 2; align-self: center; }
   .home-foot { grid-area: 3 / 1 / 4 / -1; }
 }
 @media (max-width: 520px) {
