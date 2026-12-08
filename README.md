@@ -1,5 +1,13 @@
 # Hexagon 2.0 beta
 
+> **Hexagon 2.0 is out.** This beta became the stable release on December 8, 2026 —
+> with the Impulse design, Liquid Glass on by default, a new Lavender theme, room
+> numbers for friend games, app shortcuts and home-screen widgets.
+> [Play Hexagon](https://hexagon.iluh.in/) ·
+> [Download for Android and Windows](https://hexagon.iluh.in/download) ·
+> [Release notes](https://github.com/iluhin/app.hexagon/releases/tag/v2.0.0).
+> Thank you for testing! The hosted beta below stays available for future experiments.
+
 ![Hexagon 2.0 beta cover with the Impulse mark and a mobile match](media/hexagon-2.0-beta.jpg)
 
 Hexagon is a strategy game about taking over a hexagonal board. Clone a piece into a neighboring cell or jump two cells, then capture the opposing pieces around your landing spot. The player with more pieces when the match ends wins.
